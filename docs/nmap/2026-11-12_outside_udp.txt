@@ -1,0 +1,8 @@
+# Nmap 7.80 scan initiated Thu Nov 12 16:23:20 2026 as: "C:\\Program Files (x86)\\Nmap\\nmap.exe" -Pn -sU -p 51820 --reason -oN docs\\nmap\\2026-11-12_outside_udp.txt 54.66.81.25
+Nmap scan report for ec2-54-66-81-25.ap-southeast-2.compute.amazonaws.com (54.66.81.25)
+Host is up, received user-set.
+
+PORT      STATE         SERVICE REASON
+51820/udp open|filtered unknown no-response
+
+# Nmap done at Thu Nov 12 16:23:23 2026 -- 1 IP address (1 host up) scanned in 3.36 seconds

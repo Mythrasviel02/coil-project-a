@@ -1,0 +1,9 @@
+# Nmap 7.80 scan initiated Thu Nov 12 18:14:42 2026 as: "C:\\Program Files (x86)\\Nmap\\nmap.exe" -Pn -sT -p 22,443 --reason -oN docs\\nmap\\2026-11-12_inside_vpn.txt 10.8.0.1
+Nmap scan report for 10.8.0.1
+Host is up, received user-set (0.30s latency).
+
+PORT    STATE SERVICE REASON
+22/tcp  open  ssh     syn-ack
+443/tcp open  https   syn-ack
+
+# Nmap done at Thu Nov 12 18:14:43 2026 -- 1 IP address (1 host up) scanned in 1.27 seconds

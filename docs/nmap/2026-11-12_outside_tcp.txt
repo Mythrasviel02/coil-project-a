@@ -1,0 +1,6 @@
+# Nmap 7.80 scan initiated Thu Nov 12 16:20:55 2026 as: "C:\\Program Files (x86)\\Nmap\\nmap.exe" -Pn -T4 -p- --reason -oN docs\\nmap\\2026-11-12_outside_tcp.txt 54.66.81.25
+Nmap scan report for ec2-54-66-81-25.ap-southeast-2.compute.amazonaws.com (54.66.81.25)
+Host is up, received user-set.
+All 65535 scanned ports on ec2-54-66-81-25.ap-southeast-2.compute.amazonaws.com (54.66.81.25) are filtered because of 65535 no-responses
+
+# Nmap done at Thu Nov 12 18:10:39 2026 -- 1 IP address (1 host up) scanned in 6583.73 seconds
