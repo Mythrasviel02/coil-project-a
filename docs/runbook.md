@@ -48,7 +48,7 @@ Out of scope: the original build of the system (see `docs/setup-guide.md`).
 
 | Method | How to reach it | Used for |
 |---|---|---|
-| AWS Console | https://console.aws.amazon.com, Region **Asia Pacific (Sydney)** (top right), signed in as the IAM user (never as root) | Instance, schedules, security groups, S3, billing, budgets |
+| AWS Console | https://console.aws.amazon.com, Region **Asia Pacific (Sydney)** (top right), | Instance, schedules, security groups, S3, billing, budgets |
 | Nextcloud | https://10.8.0.1 (VPN connected) | Users, groups, team folders, sharing settings, deleted files |
 | Dashboard | https://10.8.0.1/dashboard/ (VPN connected) | Service health, backup, restore test, delay, accounts |
 | Uptime Kuma | http://10.8.0.20:3001 (VPN connected) | Monitors, alerts, status page, maintenance window |
