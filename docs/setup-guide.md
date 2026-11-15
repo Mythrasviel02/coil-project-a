@@ -74,9 +74,8 @@ One private file service on one small AWS instance. The only entry from the inte
 - **Fixed Region ap-southeast-2 (Sydney).** The AWS Free plan account cannot change Region (see `docs/region-report.md`). Delay from both countries to Sydney was measured before building.
 - **AWS Free plan.** The EC2 instance, EBS, Elastic IP, S3, IAM roles and Budgets are paid from the sign-up credit.
 - **Only UDP 51820 is open.** A WireGuard port does not answer unauthenticated traffic, so port scans find nothing. Docker bypasses the host firewall (ufw), so Nextcloud is protected by the security group and by binding Nginx to the VPN address (`BIND_IP=10.8.0.1`). `BIND_IP` is never set to `0.0.0.0` on the instance.
-- **No keys on the server.** The instance reaches S3 through its IAM role, so no AWS access keys are stored.
 - **Encrypted backups outside the server.** restic encrypts before upload; the restic password is kept only in the private team note and under `/root`.
-- **Two-factor login.** Every Nextcloud account (members, faculty and the administrator) signs in with the password and a one-time code from an authenticator app (TOTP). This is the extra item chosen for the higher grade (Part Q).
+- **Two-factor login.** Every Nextcloud account (members, faculty and the administrator) signs in with the password and a one-time code from an authenticator app (TOTP).
 - **Scheduled stop.** The instance runs about 19 hours a day to save credit. The Elastic IP keeps the address unchanged across stops.
 
 ## 3. Prerequisites
