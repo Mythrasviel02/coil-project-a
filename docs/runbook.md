@@ -328,50 +328,7 @@ Corrections once inside (Server terminal):
 
 ---
 
-## 10. Troubleshooting
-
-### 10.1 Symptoms and corrective actions
-
-| Symptom | Likely cause | Corrective action |
-|---|---|---|
-| `Permission denied (publickey)` | Wrong user (`ubuntu` instead of `sysadmin`), key not in `authorized_keys`, wrong permissions | Connect with Session Manager; set `~/.ssh` to 700 and `authorized_keys` to 600 |
-| `ssh coil-vm` times out | VPN disconnected, instance stopped by the schedule, or ufw rule missing | Check that `coil-vm` is Running and WireGuard is Active; then Session Manager and `sudo ufw status` |
-| WireGuard Active but no handshake | Wrong `Endpoint`, UDP 51820 missing in the security group, network blocks UDP, keys mixed up | Check the security group's Inbound rules for UDP 51820; try another network or a phone hotspot; compare the client's server key with `/etc/wireguard/server.pub` |
-| Session Manager "not connected" | Role lacks `AmazonSSMManagedInstanceCore`, agent not running, or no outbound internet | IAM > Roles > `coil-ec2-role`: confirm the policy; wait 5 minutes after a start; `sudo snap services amazon-ssm-agent` |
-| `restic init`: Access Denied | Bucket name differs between the IAM policy, the bucket and `/root/.restic.env`, or the bucket is in another Region | Compare the names in S3 (Region Sydney), IAM and `.restic.env` |
-| restic finds no credentials | Instance role not attached or metadata service unreachable | EC2 > instance > **Actions > Security > Modify IAM role**; do not use access keys in a file |
-| Cost rising unexpectedly | CPU credits `unlimited`, forgotten instance or volume, unattached Elastic IP | Section 4.4 |
-| Budget alert never arrives | Budget counts cost after credits | Recreate the budget with credits excluded (Part D4) |
-| Instance does not start in the morning | Scheduler role policy or schedule incorrect | EventBridge > Scheduler > `coil-start` (enabled, target correct); CloudTrail Event history |
-| "Access through untrusted domain" | Address missing from `trusted_domains` | `occ config:system:set trusted_domains 1 --value=10.8.0.1` |
-| `proxy` container missing after reboot | Docker started before WireGuard | Check the Part I2 drop-in; `docker compose up -d` |
-| `permission denied ... docker.sock` | User not in the `docker` group, or no new login | `sudo usermod -aG docker $USER`, then sign out and in |
-| `occ`: "must be executed with the user that owns config.php" | Run with `-u www-data` outside the helper | Use the `occ` helper |
-| Nextcloud in maintenance mode all day | A backup failed part-way | Section 8.1 |
-| Uptime Kuma certificate error | Self-signed certificate | Tick "Ignore TLS/SSL errors" in the monitor |
-| Faculty cannot open the status page | Route rule (Part M1) missing, or Kuma not on 10.8.0.20 | Section 7.1 |
-| Dashboard delay chart empty | Header, country names or Region codes in `region-delay.csv` do not match | Header exactly `region,country,median_ms`; country names `Poland` and `Philippines`; edit on GitHub and run `git pull` on the VM |
-| Upgrade prompt in the Console | Feature is not on the Free plan | Do not upgrade; use the alternative in the course guide and ask the faculty |
-
-### 10.2 Issues encountered during the build and their resolution
-
-| Symptom | Cause | Resolution |
-|---|---|---|
-| Dashboard: "Accounts: occ did not answer", "Group folders: Not available"; `OSError: [Errno 8] Exec format error: '/usr/local/bin/occ'` | The first line of `/opt/coil/scripts/occ` was empty, so the `#!/usr/bin/env bash` line was missing. A shell can still run such a file; Python cannot. | Make line 1 `#!/usr/bin/env bash`, then `sudo chmod +x /opt/coil/scripts/occ`. Verify with `head -n 2 /opt/coil/scripts/occ \| cat -A`. |
-| `NameError: name 'VPN_CSV' is not defined` in `make-dashboard.py` | `REGION_CSV` and `VPN_CSV` were joined into one comment line when the script was copied | Each constant on its own line near the top of the script |
-| A pasted multi-line command (`cat > file <<'EOF' ... EOF`) does nothing or writes a damaged file | The paste lost line breaks | Create the file with `nano` or `printf` and verify with `cat -A file`; edit documents in the GitHub web editor |
-| `git push` rejected: `main -> main (fetch first)` | GitHub has newer commits | `cd /opt/coil && git pull --rebase && git push` |
-| Restore instance: `occ` fails with `Access denied for user 'nextcloud'` | On production, `MYSQL_PASSWORD` in `.env` differed from `dbpassword` in `config.php`; a restore creates a new database from `.env` | The production `.env` was aligned with `config.php`, the live database was confirmed to accept it (`SELECT 1` as user `nextcloud`), and a new backup was taken. `restore-run.sh` also writes the `.env` password into `config.php` on the restore instance. |
-| Nmap results in GitHub, but the Port scan card shows "no saved scan yet" | The dashboard reads `/var/lib/coil/portscan.json`, not `docs/nmap/` | Section 7.2: copy the file |
-| A failed restore appeared normal on the dashboard | Earlier dashboard versions ignored the `result` field | Current `make-dashboard.py` shows `- FAILED` |
-| `restore-run.sh` or `--publish`: `Write access to repository not granted` (403) | The GitHub token is not for this repository, was created by another account, lacks Contents: Read and write, or expired | As the repository owner: GitHub > Settings > Developer settings > Fine-grained tokens, a new token for `coil-project-a` with Contents: Read and write, 7 days; then `/root/restore-run.sh --publish`. Delete the token afterwards. |
-| `--password-from-env given, but OC_PASS is empty` | `OC_PASS='x' docker compose exec -e OC_PASS="$OC_PASS" ...` expands the variable before it is set | `export OC_PASS='x'`, then `docker compose exec -T -e OC_PASS ...` |
-| `sync-restore-result.sh`: no `dashboard/restore-test.json` | No restore has pushed a result yet | Run a restore with the current scripts, or create `dashboard/restore-test.json` in the GitHub web page (**Add file > Create new file**) and run the sync |
-| Git: "Your name and email address were configured automatically" | No Git identity on the instance | `git config user.name "NAME"` and `git config user.email "EMAIL"` inside `/opt/coil` (per repository, because the `sysadmin` account may be shared) |
-
----
-
-## 11. Decommissioning (Part P4)
+## 10. Decommissioning (Part P4)
 
 After grading, all steps are performed in the AWS Console (Region Sydney):
 1. Remove the faculty VPN peers (section 5.1) while the instance still exists.
@@ -391,11 +348,9 @@ The AWS Free plan ends about 27 April 2027, and AWS keeps data for 90 days after
 | `docs/setup-guide.md` | How the system was built, with values and test results |
 | `docs/region-report.md` | Region choice and delay medians from both countries |
 | `docs/vpn-design.md` | VPN design, addresses and firewall rules |
-| `docs/access-test.md` | Who can see which folder |
 | `docs/restore-test.md` | The timed restore test |
 | `docs/restore-guide.md` | The automated restore, publish and browser-demonstration procedure, with all scripts |
 | `docs/restore-runs/` | One record per scripted restore (times, checks, snapshot) |
 | `docs/nmap/` | Port scan from outside the VPN |
-| `docs/dashboard-access-test.md` | Faculty test of the dashboard |
 | `aws/` | Copies of the AWS role and policy JSON files (no secrets) |
 | `hardening/` | Copies of the SSH, fail2ban and ufw settings |
