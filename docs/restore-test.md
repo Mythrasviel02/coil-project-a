@@ -1,16 +1,19 @@
-   # Restore test (Part N)
+   # Restore test
 
-   | Item | Value |
-   |---|---|
-   | Date | 2026-11-13 |
-   | Snapshot ID | bcfb88d1 |
-   | Snapshot (backup) date | 2026-11-13 01:00 |
-   | START | 2026-11-13 23:17:26 |
-   | TOOLS-READY | 2026-11-13 23:18:52 |
-   | END | 2026-11-13 23:25:46 |
-   | Total restore time | 8 minutes and 20 s |
+| Item | Value |
+|---|---|
+| Result | OK |
+| Snapshot | c6a723e4 (backup time 2026-11-14 01:00:04, UTC) |
+| START | 2026-11-14 13:53:57 |
+| TOOLS-READY | 2026-11-14 13:55:41 |
+| END | 2026-11-14 14:01:57 |
+| Restore time | 8 min 0 s |
 
-   ## Checks passed
-   - [ ] status.php shows "installed":true,"maintenance":false
-   - [ ] 7 accounts listed
-   - [ ] 3 folders listed
+| Check | Result |
+|---|---|
+| status.php shows installed:true | PASS |
+| status.php shows maintenance:false | PASS |
+| Accounts listed (7) | PASS |
+| Group folders listed (3) | PASS |
+| 5 services running (5) | PASS |
+
