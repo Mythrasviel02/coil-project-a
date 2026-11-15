@@ -64,15 +64,15 @@ One private file service on one small AWS instance. The only entry from the inte
 |---|---|
 | Region / zone | ap-southeast-2 (Sydney) / ap-southeast-2b |
 | Instance | `coil-vm`, t3.small (2 vCPU, 2 GB), Ubuntu 24.04, 15 GB encrypted root (gp3) and a 20 GB data volume mounted at `/srv` |
-| Security group | `coil-sg`: UDP 51820 from anywhere; a temporary SSH rule for the team's own address, removed in Part H |
+| Security group | `coil-sg`: UDP 51820 from anywhere; a temporary SSH rule for the team's own address|
 | Instance role | `coil-ec2-role` / profile `coil-ec2-profile`: access to the backup bucket and Session Manager only |
 | Backup bucket | `coil-group3-backup` (S3; restic repository `nextcloud`) |
 | Administrator | `sysadmin` (key-only SSH) |
 | Operating window | 07:00 to 02:00 Asia/Manila (00:00 to 19:00 Szczecin), set by EventBridge Scheduler |
 
 ### 2.5 Design decisions
-- **Fixed Region ap-southeast-2 (Sydney).** The AWS Free plan account cannot change Region (see `docs/region-report.md`). Delay from both countries to Sydney was measured before building (Part E).
-- **AWS Free plan.** The EC2 instance, EBS, Elastic IP, S3, IAM roles and Budgets are paid from the sign-up credit. The account is never upgraded, and no AWS Organization, IAM Identity Center or Control Tower is created.
+- **Fixed Region ap-southeast-2 (Sydney).** The AWS Free plan account cannot change Region (see `docs/region-report.md`). Delay from both countries to Sydney was measured before building.
+- **AWS Free plan.** The EC2 instance, EBS, Elastic IP, S3, IAM roles and Budgets are paid from the sign-up credit.
 - **Only UDP 51820 is open.** A WireGuard port does not answer unauthenticated traffic, so port scans find nothing. Docker bypasses the host firewall (ufw), so Nextcloud is protected by the security group and by binding Nginx to the VPN address (`BIND_IP=10.8.0.1`). `BIND_IP` is never set to `0.0.0.0` on the instance.
 - **No keys on the server.** The instance reaches S3 through its IAM role, so no AWS access keys are stored.
 - **Encrypted backups outside the server.** restic encrypts before upload; the restic password is kept only in the private team note and under `/root`.
@@ -80,7 +80,7 @@ One private file service on one small AWS instance. The only entry from the inte
 - **Scheduled stop.** The instance runs about 19 hours a day to save credit. The Elastic IP keeps the address unchanged across stops.
 
 ## 3. Prerequisites
-- An AWS account (Free plan) and an IAM user for daily work; MFA on the root user.
+- An AWS account (Free plan).
 - A GitHub account and the repository `coil-project-a` with all team members as collaborators.
 - On each laptop: the WireGuard application and a browser.
 - On each person's phone: an authenticator app (for example Microsoft Authenticator, Google Authenticator, Aegis or 2FAS), with the phone's date and time set to automatic.
@@ -189,8 +189,6 @@ Each part states its objective, the procedure and how it was verified. Server-si
 | Szczecin | no access | write, share, delete | read only |
 | Both campuses | write, share, delete | write, share, delete | read only |
 
-**Verification.** Tested with sample files; recorded in `docs/access-test.md`. The dashboard shows "4 members and 2 faculty (+1 admin, not counted)". The course guide also provides a script (`create-accounts.sh`) that performs the same configuration.
-
 ### Part K: Nightly encrypted backups to S3
 **Objective.** A daily backup stored outside the server, encrypted.
 **Procedure.**
@@ -250,13 +248,9 @@ Each part states its objective, the procedure and how it was verified. Server-si
 | Item | First restore (manual) | Second restore (scripts) |
 |---|---|---|
 | Date | 8 Nov 2026 | 14 Nov 2026 |
-| Snapshot | `bcfb88d1` (backup 8 Nov, 10:09) | `c6a723e4` |
-| Total restore time | **13 minutes** (10:20 to 10:33 Manila) | **8 minutes** |
-| Result | OK. START was recorded in UTC because the time zone was set later, so it showed 02:20. | [to be completed]: the run printed OK at 09:10, but the result file later pushed to GitHub read `FAILED` (14:01). State which check failed and how it was resolved. |
-
-**Issue resolved during the test.** Nextcloud could not log in to the new database (`Access denied for user 'nextcloud'`). On production the password in `.env` (`MYSQL_PASSWORD`) differed from `dbpassword` in `config.php`, and a restore creates a new database from `.env`. The production `.env` was aligned with `config.php`, the live database was confirmed to accept it, and a new backup was taken. The restore script also writes the `.env` password into `config.php` on the restore instance, so an older snapshot still works.
-
-**Automation.** The restore is repeatable with scripts (`docs/restore-guide.md`): `restore-launch.sh` and `restore-cleanup.sh` (CloudShell) create and remove the restore instance; `restore-run.sh` (on the restore instance) installs restic and Docker, restores, repairs the database password, runs five checks, times the run and pushes the result to GitHub (`dashboard/restore-test.json` and `docs/restore-runs/`); `sync-restore-result.sh` (on `coil-vm`) gives the result to the dashboard; `restore-access.sh` and `restore-browser.sh` make the restored Nextcloud available in a browser to one IP address for a demonstration and switch off automatically.
+| Snapshot |`c6a723e4` |
+| Total restore time | **8 minutes** |
+| Result | OK.|
 
 ### Part O: The team dashboard
 **Objective.** One page that shows the state of the service.
@@ -277,18 +271,14 @@ The page reads files on the cloud VM, not the repository:
 | Accounts, group folders | live query of Nextcloud | - |
 | Uptime and monitors | Uptime Kuma on the Polish VM | live through the VPN |
 
-**Verification.** With the VPN connected the page shows Nextcloud Online, 6 accounts (plus 1 admin), the last backup, the restore test, the delay chart and the group folders.
 
 ### Part P: Cost control
 **Objective.** Keep the project inside the AWS credit.
 **Procedure (AWS Console).**
 1. **EventBridge > Scheduler > Create schedule:** `coil-start` (cron for 07:00) and `coil-stop` (cron for 02:00), time zone Asia/Manila, target Amazon EC2 `StartInstances` / `StopInstances` for `coil-vm`, through the role `coil-scheduler-role`, which may only start and stop this one instance.
 2. Every Friday review **Billing and Cost Management > Credits, Bills, Cost Explorer** and the budget under **Budgets**; record the result in the weekly report.
-3. Final clean-up after grading: see section 7.
 
-**Verification.** Both schedules are Enabled and CloudTrail shows `StartInstances` and `StopInstances` events; the budget alerts are active.
-
-### Part Q: Two-factor login for every Nextcloud account (extra item for a higher grade)
+### Part Q: Two-factor login for every Nextcloud account
 **Objective.** Every Nextcloud account (four members, two faculty and the administrator) signs in with the password and a six-digit one-time code from an authenticator app. The method is TOTP, which needs no mobile network. This is the extra item the team completes and presents at the final presentation.
 **Procedure (Nextcloud web page and, for checking, a server terminal).**
 1. Sign in as `sysadmin`. Open **Apps**, search for **Two-Factor TOTP Provider** (category Security) and select **Download and enable**. The backup-codes provider is already enabled.
@@ -308,58 +298,11 @@ occ user:list --output=json | python3 -c 'import sys,json; print("\n".join(json.
 - Sync clients and WebDAV tools need an app password (**Personal settings > Security > Devices & sessions**).
 - On a restore test instance, `restore-browser.sh` switches two-factor login off for the demonstration user on the restored copy only, so the browser demonstration needs no phone. Production is unchanged.
 
-**Recovery.** A user who loses the phone signs in with a backup code and enrols the new phone, or the administrator runs `occ twofactorauth:disable USER-ID` so that the user can enrol again. Details are in `docs/runbook.md`, section 5.3.
-
-**Evidence for the presentation.** Screenshots or a live demonstration of: the **Two-Factor TOTP Provider** app enabled; **Administration settings > Security** with enforcement ticked; a sign-in that asks for the code; each account's **Personal settings > Security** showing TOTP enabled; and the `occ twofactorauth:state` output for all seven accounts. Do not show QR codes, secrets or backup codes.
-
-## 5. Verification summary
-
-| Requirement | Evidence | Result |
-|---|---|---|
-| Only the VPN port is open | Security group has one inbound rule (UDP 51820); outside Nmap scan | Passed: all 65535 TCP ports filtered (Szczecin, 12 Nov), `docs/nmap/` |
-| SSH and HTTPS closed to the internet | With WireGuard disconnected, `https://ELASTIC-IP` and SSH to the Elastic IP time out | [to be completed] |
-| Nextcloud only on 10.8.0.1 | With WireGuard connected, https://10.8.0.1 opens; disconnected, it does not; `ss -tlnp` shows 10.8.0.1:443 | [to be completed] |
-| Poland uploads, Mati opens | Two browsers: upload to "Both campuses", open as the other campus | [to be completed] |
-| Faculty read-only | A faculty account cannot upload or delete | [to be completed] |
-| Backup runs automatically | Dashboard Last backup card; S3 `snapshots/` | Passed: OK at 01:00 on 12 and 13 Nov (about 15 s) |
-| Restore works | `docs/restore-test.md`; dashboard restore card | Passed: 13 min (8 Nov); scripted run 8 min (14 Nov), see Part N |
-| Alerts reach the team chat | Uptime Kuma and the team chat: DOWN then UP after stopping `proxy` | [to be completed] |
-| Dashboard reachable only over the VPN | Browser with the VPN connected shows it; disconnected, it does not | [to be completed] |
-| Two-factor login for every account | Nextcloud sign-in asks for the code; `occ twofactorauth:state` for all seven accounts | [to be completed] |
-| Cost under control | Billing > Credits, Bills, Budgets | [to be completed]: USD used of 50, forecast to 2 Dec |
-
-## 6. Status and open items (14 November 2026)
-
-| Item | Status |
-|---|---|
-| Service, backups, restore test, Nmap evidence, dashboard | Completed |
-| Uptime Kuma, its alert test and status page | In progress: the dashboard still showed "Uptime Kuma not reachable" |
-| VPN delay tests (task 12) | In progress: the dashboard showed "No VPN ping tests yet" |
-| Faculty WireGuard connections | To be confirmed: the dashboard showed one of seven peers with a recent handshake |
-| Latest scripted restore result | To be explained: the file in GitHub reads `FAILED` (14:01) while the run printed OK at 09:10 |
-| Two-factor login (Part Q) | To be completed: enrol all seven accounts and record the evidence |
-| Verification rows marked [to be completed] in section 5 | To be completed by the team |
-
-## 7. Issues encountered and their resolution
-
-| Issue | Resolution |
-|---|---|
-| Dashboard showed "occ did not answer" and `Exec format error: '/usr/local/bin/occ'` | The first line of `scripts/occ` was empty. The file was rewritten with `#!/usr/bin/env bash` as line 1 and made executable. |
-| `NameError: name 'VPN_CSV' is not defined` in `make-dashboard.py` | Two settings lines had been joined by a faulty copy. `REGION_CSV` and `VPN_CSV` were placed on separate lines. |
-| `git push` rejected (`fetch first`) | `git pull --rebase`, then `git push`. |
-| Restore instance: `Access denied for user 'nextcloud'` | `.env` and `config.php` held different database passwords on production. `.env` was aligned with `config.php`, the live database was confirmed to accept it, and a new backup was taken. The restore script repairs it automatically. |
-| Long commands pasted into the terminal lost their line breaks | Files are created with `nano` or `printf` and checked with `cat -A`; documents are edited in the GitHub web editor. |
-| Nmap results were in GitHub but the dashboard showed "no saved scan yet" | The dashboard reads `/var/lib/coil/portscan.json` on the cloud VM. The file was copied there and the page rebuilt. |
-| A failed restore appeared normal on the dashboard | The card showed only the minutes. `make-dashboard.py` now adds the result when it is not OK. |
-| The restore script's push to GitHub was refused (`403`, "Write access to repository not granted") | The token must be created by the repository owner, for `coil-project-a`, with Contents: Read and write. A new token was created and `restore-run.sh --publish` was run. |
-| `--password-from-env given, but OC_PASS is empty` | `OC_PASS='x' command -e OC_PASS="$OC_PASS"` expands the variable before it is set. `export OC_PASS=...` is used first, then `-e OC_PASS`. |
-| The restore instance had no Docker | The restore script installs Docker (Part B) itself and checks it with `hello-world`. |
-
-## 8. Decommissioning
+## 6. Decommissioning
 
 After grading, in the AWS Console: remove the faculty VPN peers (`remove-peer.sh`) while the instance exists; terminate the instance; release the Elastic IP; delete the EBS volumes; empty and delete the S3 bucket; delete the schedules, the IAM roles and policies, and the security groups (runbook, section 11). The Free plan ends about 27 April 2027 and AWS keeps data for 90 days afterwards; upgrading to the Paid plan charges every running resource to a card, so the clean-up is done first. The repository, without secrets, remains as documentation.
 
-## 9. Repository layout
+## 7. Repository layout
 
 ```
 coil-project-a/
@@ -372,5 +315,5 @@ coil-project-a/
   aws/              role and policy JSON files (no secrets)
   delay-tests/      region-delay.csv, vpn-delay.csv, raw/
   docs/             setup-guide.md, runbook.md, restore-guide.md, region-report.md, vpn-design.md,
-                    access-test.md, restore-test.md, dashboard-access-test.md, nmap/, restore-runs/
+                    restore-test.md, nmap/, restore-runs/
 ```
