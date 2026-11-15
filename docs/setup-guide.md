@@ -229,7 +229,7 @@ Each part states its objective, the procedure and how it was verified. Server-si
 6. VPN delay tests (task 12): repeat the ping measurements through the VPN at different times of day and record them in `delay-tests/vpn-delay.csv`.
 
 | Through the VPN to Sydney | Median |
-|---|---|
+|---|
 | Mati, Philippines | [to be completed] ms |
 | Szczecin, Poland | [to be completed] ms |
 
