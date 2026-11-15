@@ -244,11 +244,11 @@ Each part states its objective, the procedure and how it was verified. Server-si
 4. Record START and END times, and then terminate the instance, delete its security group and confirm that no volume remains (EC2 console).
 
 | Item | First restore (manual) |
-|---|---|---|
-| Date | 8 Nov 2026|
+|---|---|
+| Date | 8 Nov 2026 |
 | Snapshot | `c6a723e4` |
 | Total restore time | **8 minutes** |
-| Result | OK.|
+| Result | **OK** |
 
 ### Part O: The team dashboard
 **Objective.** One page that shows the state of the service.
