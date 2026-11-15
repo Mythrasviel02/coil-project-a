@@ -273,7 +273,7 @@ Uptime Kuma runs on the Polish VM (10.8.0.20, port 3001) and starts automaticall
 - **If the dashboard shows "Uptime Kuma not reachable":** (1) the cloud instance is Running; (2) the dashboard line "WireGuard peers" and `sudo wg show` on the cloud VM show a recent handshake for the `kuma` peer (10.8.0.20); (3) on the Polish VM, `docker ps` lists `uptime-kuma` as Up (start it with `docker start uptime-kuma`); (4) the route rule exists on the cloud VM (`sudo ufw status verbose` lists `10.8.0.20 3001/tcp on wg0 ALLOW FWD`).
 - **Forgotten administrator password** (Polish VM terminal): `docker exec -it uptime-kuma npm run reset-password`.
 
-### 7.2 Port scan from outside the VPN (Part L6, task 10)
+### 7.2 Port scan from outside the VPN
 
 1. From a computer outside the VPN (WireGuard disconnected), scan the Elastic IP. In Zenmap choose the profile **Intense scan, all TCP ports**; the equivalent command is `nmap -Pn -p 1-65535 ELASTIC-IP`.
 2. Expected result: all ports are `filtered` (no response).
@@ -286,8 +286,7 @@ sudo cp docs/nmap/portscan.json /var/lib/coil/portscan.json
 ```
 The dashboard rebuilds within 5 minutes. `portscan.json` must contain the keys `time` (format `2026-11-13 01:10`, Manila time), `from`, `tcp_open`, `udp_51820` and `result`, with `result` exactly `Only UDP 51820` for a green status. The status turns amber after 14 days, so repeat the scan near the end of the course.
 
-### 7.3 Team dashboard (Part O)
-
+### 7.3 Team dashboard
 Open https://10.8.0.1/dashboard/ with the VPN connected. The page is rebuilt every 5 minutes by a cron job; refresh with Ctrl+F5. The "Last updated" time shows the last build. The page reads files on the cloud VM, so a change made only in GitHub appears after the file is on the VM.
 
 | Card | Source file | Updated by |
