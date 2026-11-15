@@ -135,7 +135,7 @@ The restic password is held in the private team note (and in `/root/.restic-pass
 
 ### 4.4 Review the AWS cost (Part P3)
 
-Every Friday, in the AWS Console, open **Billing and Cost Management** and review **Credits** (remaining credit), **Bills** (current month by service) and **Cost Explorer**. Record "Used so far: USD X of 50; forecast to 2 Dec: USD Y" in the weekly report.
+Every Friday, in the AWS Console, open **Billing and Cost Management** and review **Credits** (remaining credit), **Bills** (current month by service) and **Cost Explorer**.
 
 - **Budget:** **Budgets** > the USD 50 team budget, with email alerts at 50%, 80% and 100% (credits excluded; Part D4). Check that the alert emails go to the correct address (budget > **Alerts**).
 - **Recurring costs:** the Elastic IP and the EBS volumes are billed around the clock, also while the instance is stopped. Check **EC2 > Instances**, **Volumes** and **Elastic IPs** for anything unexpected, such as a forgotten test instance.
