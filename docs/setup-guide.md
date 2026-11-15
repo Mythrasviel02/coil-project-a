@@ -118,10 +118,9 @@ Each part states its objective, the procedure and how it was verified. Server-si
 **Objective.** A safe, monitored AWS account.
 **Procedure (AWS Console).**
 1. Enable MFA on the root user: account name > **Security credentials > Assign MFA device**.
-2. Create an IAM user for daily work: **IAM > Users > Create user**; sign in with it from then on.
-3. Set billing alert emails under **Billing and Cost Management > Billing preferences**.
-4. Create a **Cost budget** of USD 50 per month (**Budgets > Create budget**) with email alerts at 50%, 80% and 100% and with credits excluded from the cost types.
-5. Open AWS CloudShell (the `>_` icon) for the few command-line tasks.
+2. Set billing alert emails under **Billing and Cost Management > Billing preferences**.
+3. Create a **Cost budget** of USD 50 per month (**Budgets > Create budget**) with email alerts at 50%, 80% and 100% and with credits excluded from the cost types.
+4. Open AWS CloudShell (the `>_` icon) for the few command-line tasks.
 
 **Verification.** MFA is active, the budget and its alerts are listed under Budgets.
 
