@@ -62,7 +62,7 @@ Terminal sections are labelled **Server terminal** or **CloudShell** below.
 
 ## 4. Routine operations
 
-### 4.1 Start, stop and schedule the instance (Part P2)
+### 4.1 Start, stop and schedule the instance
 
 The schedules `coil-start` (07:00) and `coil-stop` (02:00), both in the Asia/Manila time zone, run the instance automatically.
 
@@ -86,7 +86,7 @@ The schedules `coil-start` (07:00) and `coil-stop` (02:00), both in the Asia/Man
 - The Elastic IP keeps the same address across stops and starts. Without it, every WireGuard profile would stop working.
 - If a different instance ever replaces `coil-vm`, edit both schedules and change the target instance ID.
 
-### 4.2 Daily health check (Parts I, G, L, O)
+### 4.2 Daily health check
 
 1. **Dashboard** (https://10.8.0.1/dashboard/): Nextcloud shows Online; Accounts shows 6 (plus 1 admin); Last backup is from last night; status lines are green; Disk usage is low; "Last updated" is within the last 5 minutes.
 2. **EC2 console:** `coil-vm` is Running with **2/2 checks passed**.
@@ -110,7 +110,7 @@ sudo ss -tulpn
 | `sudo ufw status verbose` | Active; default deny incoming, allow outgoing; rules for 51820/udp, and for 22/tcp and 443/tcp on `wg0` only |
 | `sudo ss -tulpn` | `udp 0.0.0.0:51820`, `tcp 10.8.0.1:443`, SSH on port 22 (not reachable outside the VPN); nothing on 0.0.0.0:443 |
 
-### 4.3 Verify and run backups (Part K)
+### 4.3 Verify and run backups
 
 The backup runs every night at 01:00 Manila time as a root cron job, while the instance is on.
 
@@ -134,20 +134,17 @@ Expected: `Backup OK`; one `nightly` snapshot per night (7 daily and 4 weekly sn
 
 The restic password is held in the private team note (and in `/root/.restic-password` on the instance). Without it no backup can be restored.
 
-### 4.4 Review the AWS cost (Part P3)
+### 4.4 Review the AWS cost
 
 Every Friday, in the AWS Console, open **Billing and Cost Management** and review **Credits** (remaining credit), **Bills** (current month by service) and **Cost Explorer**. Record "Used so far: USD X of 50; forecast to 2 Dec: USD Y" in the weekly report.
 
 - **Budget:** **Budgets** > the USD 50 team budget, with email alerts at 50%, 80% and 100% (credits excluded; Part D4). Check that the alert emails go to the correct address (budget > **Alerts**).
 - **Recurring costs:** the Elastic IP and the EBS volumes are billed around the clock, also while the instance is stopped. Check **EC2 > Instances**, **Volumes** and **Elastic IPs** for anything unexpected, such as a forgotten test instance.
-- **CPU credit mode** of `coil-vm` must be `standard`, not `unlimited`: EC2 > Instances > `coil-vm` > **Actions > Instance settings > Change credit specification**.
-- **Account rules:** never upgrade the account plan, create an AWS Organization, or enable IAM Identity Center or Control Tower, because this can end the Free plan or its credits. If a prompt appears, stop and ask the faculty.
-
 ---
 
 ## 5. Access administration
 
-### 5.1 Add or remove a VPN peer (Parts G3, G4)
+### 5.1 Add or remove a VPN peer
 
 The WireGuard server runs on the instance, so peers are managed with the supplied scripts.
 
@@ -171,7 +168,7 @@ sudo /opt/coil/scripts/remove-peer.sh NAME
 ```
 The script backs up `wg0.conf` and removes the peer from the file and from the running VPN.
 
-### 5.2 Manage Nextcloud users, groups and folders (Parts J1, J3)
+### 5.2 Manage Nextcloud users, groups and folders
 
 All steps are performed in the Nextcloud web page as `sysadmin`, the Nextcloud administrator account.
 
@@ -238,16 +235,7 @@ Each of the seven accounts must report two-factor authentication as enabled, wit
 
 ## 6. Recovery
 
-### 6.1 Restore a single file
-
-1. In Nextcloud open **Files > Deleted files** and restore the file; or, for an older or overwritten version, open the file's **...** menu > **Versions** and choose **Restore version**.
-2. If the file is in neither place, restore it from the backup. Server terminal:
-```
-sudo coil-restic restore latest --target /tmp/restore-check --include /path/of/the/file
-```
-Example: `--include /opt/coil/compose/compose.yaml` restores to `/tmp/restore-check/opt/coil/compose/compose.yaml`. Remove the temporary folder afterwards: `sudo rm -rf /tmp/restore-check`.
-
-### 6.2 Restore the whole server on a test instance (Part N)
+### 6.1 Restore the whole server on a test instance
 
 The backup is a restic repository of encrypted chunks. It can be restored only with restic and the restic password, so the AWS Console provides the instance and the terminal, and the restore itself runs as a script. The complete procedure, with all scripts, is `docs/restore-guide.md`. Summary:
 
@@ -264,7 +252,7 @@ The backup is a restic repository of encrypted chunks. It can be restored only w
 
 ## 7. Monitoring and verification
 
-### 7.1 Uptime Kuma (Part M)
+### 7.1 Uptime Kuma
 
 Uptime Kuma runs on the Polish VM (10.8.0.20, port 3001) and starts automatically with Docker.
 
@@ -327,16 +315,7 @@ tail -n 30 /var/log/coil-backup.log
 ```
 Read the log to find the cause (for example S3 permissions, or a full disk: `df -h /srv`; the dashboard's Disk usage line shows disk use). Correct the cause and run a backup (section 4.3) to confirm.
 
-### 8.2 Renew the self-signed certificate (Part I3, every 397 days)
-
-The expiry date is shown on the dashboard card **Nextcloud**. Server terminal:
-```
-openssl req -x509 -newkey rsa:2048 -nodes -days 397 -keyout /opt/coil/compose/nginx/certs/nextcloud.key -out /opt/coil/compose/nginx/certs/nextcloud.crt -subj "/CN=coil-nextcloud" -addext "subjectAltName=IP:10.8.0.1,IP:127.0.0.1,DNS:localhost"
-cd /opt/coil/compose && docker compose restart proxy
-```
-Verify that the dashboard shows the new expiry date. Users who imported the old certificate must import the new one (Part I7). The key file is never committed to Git.
-
-### 8.3 Update the containers (Parts C, I)
+### 8.2 Update the containers
 
 1. Run a backup first (section 4.3) and confirm `Backup OK`.
 2. Keep the same major Nextcloud version (`NEXTCLOUD_IMAGE` in `/opt/coil/compose/.env`). Major upgrades are done one major version at a time. The installed version is shown under **Administration settings > Overview**.
@@ -349,8 +328,7 @@ cd /opt/coil/compose && docker compose pull && docker compose up -d
 
 ---
 
-## 9. Emergency access (Parts F11, Q4)
-
+## 9. Emergency access
 Use these in order. Session Manager and the serial console work even when SSH, ufw or WireGuard are misconfigured.
 
 | Method | Procedure | Notes |
@@ -367,53 +345,7 @@ Corrections once inside (Server terminal):
 
 ---
 
-## 10. Troubleshooting
-
-### 10.1 Symptoms and corrective actions
-
-| Symptom | Likely cause | Corrective action |
-|---|---|---|
-| `Permission denied (publickey)` | Wrong user (`ubuntu` instead of `sysadmin`), key not in `authorized_keys`, wrong permissions | Connect with Session Manager; set `~/.ssh` to 700 and `authorized_keys` to 600 |
-| `ssh coil-vm` times out | VPN disconnected, instance stopped by the schedule, or ufw rule missing | Check that `coil-vm` is Running and WireGuard is Active; then Session Manager and `sudo ufw status` |
-| WireGuard Active but no handshake | Wrong `Endpoint`, UDP 51820 missing in the security group, network blocks UDP, keys mixed up | Check the security group's Inbound rules for UDP 51820; try another network or a phone hotspot; compare the client's server key with `/etc/wireguard/server.pub` |
-| Session Manager "not connected" | Role lacks `AmazonSSMManagedInstanceCore`, agent not running, or no outbound internet | IAM > Roles > `coil-ec2-role`: confirm the policy; wait 5 minutes after a start; `sudo snap services amazon-ssm-agent` |
-| `restic init`: Access Denied | Bucket name differs between the IAM policy, the bucket and `/root/.restic.env`, or the bucket is in another Region | Compare the names in S3 (Region Sydney), IAM and `.restic.env` |
-| restic finds no credentials | Instance role not attached or metadata service unreachable | EC2 > instance > **Actions > Security > Modify IAM role**; do not use access keys in a file |
-| Cost rising unexpectedly | CPU credits `unlimited`, forgotten instance or volume, unattached Elastic IP | Section 4.4 |
-| Budget alert never arrives | Budget counts cost after credits | Recreate the budget with credits excluded (Part D4) |
-| Instance does not start in the morning | Scheduler role policy or schedule incorrect | EventBridge > Scheduler > `coil-start` (enabled, target correct); CloudTrail Event history |
-| "Access through untrusted domain" | Address missing from `trusted_domains` | `occ config:system:set trusted_domains 1 --value=10.8.0.1` |
-| `proxy` container missing after reboot | Docker started before WireGuard | Check the Part I2 drop-in; `docker compose up -d` |
-| `permission denied ... docker.sock` | User not in the `docker` group, or no new login | `sudo usermod -aG docker $USER`, then sign out and in |
-| `occ`: "must be executed with the user that owns config.php" | Run with `-u www-data` outside the helper | Use the `occ` helper |
-| A user cannot sign in: the code is requested and the phone is lost | Authenticator device lost or replaced | Use a backup code, or the administrator runs `occ twofactorauth:disable USER-ID` (section 5.3) |
-| The one-time code is rejected | The phone's time is wrong, or the server clock is not synchronised | Set the phone's date and time to automatic; check `timedatectl` on the server (section 5.3) |
-| Sync client or WebDAV tool refuses the account password | Two-factor login is enforced | Create an app password under Personal settings > Security > Devices & sessions |
-| Nextcloud in maintenance mode all day | A backup failed part-way | Section 8.1 |
-| Uptime Kuma certificate error | Self-signed certificate | Tick "Ignore TLS/SSL errors" in the monitor |
-| Faculty cannot open the status page | Route rule (Part M1) missing, or Kuma not on 10.8.0.20 | Section 7.1 |
-| Dashboard delay chart empty | Header, country names or Region codes in `region-delay.csv` do not match | Header exactly `region,country,median_ms`; country names `Poland` and `Philippines`; edit on GitHub and run `git pull` on the VM |
-| Upgrade prompt in the Console | Feature is not on the Free plan | Do not upgrade; use the alternative in the course guide and ask the faculty |
-
-### 10.2 Issues encountered during the build and their resolution
-
-| Symptom | Cause | Resolution |
-|---|---|---|
-| Dashboard: "Accounts: occ did not answer", "Group folders: Not available"; `OSError: [Errno 8] Exec format error: '/usr/local/bin/occ'` | The first line of `/opt/coil/scripts/occ` was empty, so the `#!/usr/bin/env bash` line was missing. A shell can still run such a file; Python cannot. | Make line 1 `#!/usr/bin/env bash`, then `sudo chmod +x /opt/coil/scripts/occ`. Verify with `head -n 2 /opt/coil/scripts/occ \| cat -A`. |
-| `NameError: name 'VPN_CSV' is not defined` in `make-dashboard.py` | `REGION_CSV` and `VPN_CSV` were joined into one comment line when the script was copied | Each constant on its own line near the top of the script |
-| A pasted multi-line command (`cat > file <<'EOF' ... EOF`) does nothing or writes a damaged file | The paste lost line breaks | Create the file with `nano` or `printf` and verify with `cat -A file`; edit documents in the GitHub web editor |
-| `git push` rejected: `main -> main (fetch first)` | GitHub has newer commits | `cd /opt/coil && git pull --rebase && git push` |
-| Restore instance: `occ` fails with `Access denied for user 'nextcloud'` | On production, `MYSQL_PASSWORD` in `.env` differed from `dbpassword` in `config.php`; a restore creates a new database from `.env` | The production `.env` was aligned with `config.php`, the live database was confirmed to accept it (`SELECT 1` as user `nextcloud`), and a new backup was taken. `restore-run.sh` also writes the `.env` password into `config.php` on the restore instance. |
-| Nmap results in GitHub, but the Port scan card shows "no saved scan yet" | The dashboard reads `/var/lib/coil/portscan.json`, not `docs/nmap/` | Section 7.2: copy the file |
-| A failed restore appeared normal on the dashboard | Earlier dashboard versions ignored the `result` field | Current `make-dashboard.py` shows `- FAILED` |
-| `restore-run.sh` or `--publish`: `Write access to repository not granted` (403) | The GitHub token is not for this repository, was created by another account, lacks Contents: Read and write, or expired | As the repository owner: GitHub > Settings > Developer settings > Fine-grained tokens, a new token for `coil-project-a` with Contents: Read and write, 7 days; then `/root/restore-run.sh --publish`. Delete the token afterwards. |
-| `--password-from-env given, but OC_PASS is empty` | `OC_PASS='x' docker compose exec -e OC_PASS="$OC_PASS" ...` expands the variable before it is set | `export OC_PASS='x'`, then `docker compose exec -T -e OC_PASS ...` |
-| `sync-restore-result.sh`: no `dashboard/restore-test.json` | No restore has pushed a result yet | Run a restore with the current scripts, or create `dashboard/restore-test.json` in the GitHub web page (**Add file > Create new file**) and run the sync |
-| Git: "Your name and email address were configured automatically" | No Git identity on the instance | `git config user.name "NAME"` and `git config user.email "EMAIL"` inside `/opt/coil` (per repository, because the `sysadmin` account may be shared) |
-
----
-
-## 11. Decommissioning (Part P4)
+## 10. Decommissioning
 
 After grading, all steps are performed in the AWS Console (Region Sydney):
 1. Remove the faculty VPN peers (section 5.1) while the instance still exists.
@@ -438,6 +370,5 @@ The AWS Free plan ends about 27 April 2027, and AWS keeps data for 90 days after
 | `docs/restore-guide.md` | The automated restore, publish and browser-demonstration procedure, with all scripts |
 | `docs/restore-runs/` | One record per scripted restore (times, checks, snapshot) |
 | `docs/nmap/` | Port scan from outside the VPN |
-| `docs/dashboard-access-test.md` | Faculty test of the dashboard |
 | `aws/` | Copies of the AWS role and policy JSON files (no secrets) |
 | `hardening/` | Copies of the SSH, fail2ban and ufw settings |
