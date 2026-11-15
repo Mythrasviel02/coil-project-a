@@ -312,26 +312,12 @@ The page reads files on the cloud VM, not the repository:
 | Latest scripted restore result | To be explained: the file in GitHub reads `FAILED` (14:01) while the run printed OK at 09:10 |
 | Verification rows marked [to be completed] in section 5 | To be completed by the team |
 
-## 7. Issues encountered and their resolution
 
-| Issue | Resolution |
-|---|---|
-| Dashboard showed "occ did not answer" and `Exec format error: '/usr/local/bin/occ'` | The first line of `scripts/occ` was empty. The file was rewritten with `#!/usr/bin/env bash` as line 1 and made executable. |
-| `NameError: name 'VPN_CSV' is not defined` in `make-dashboard.py` | Two settings lines had been joined by a faulty copy. `REGION_CSV` and `VPN_CSV` were placed on separate lines. |
-| `git push` rejected (`fetch first`) | `git pull --rebase`, then `git push`. |
-| Restore instance: `Access denied for user 'nextcloud'` | `.env` and `config.php` held different database passwords on production. `.env` was aligned with `config.php`, the live database was confirmed to accept it, and a new backup was taken. The restore script repairs it automatically. |
-| Long commands pasted into the terminal lost their line breaks | Files are created with `nano` or `printf` and checked with `cat -A`; documents are edited in the GitHub web editor. |
-| Nmap results were in GitHub but the dashboard showed "no saved scan yet" | The dashboard reads `/var/lib/coil/portscan.json` on the cloud VM. The file was copied there and the page rebuilt. |
-| A failed restore appeared normal on the dashboard | The card showed only the minutes. `make-dashboard.py` now adds the result when it is not OK. |
-| The restore script's push to GitHub was refused (`403`, "Write access to repository not granted") | The token must be created by the repository owner, for `coil-project-a`, with Contents: Read and write. A new token was created and `restore-run.sh --publish` was run. |
-| `--password-from-env given, but OC_PASS is empty` | `OC_PASS='x' command -e OC_PASS="$OC_PASS"` expands the variable before it is set. `export OC_PASS=...` is used first, then `-e OC_PASS`. |
-| The restore instance had no Docker | The restore script installs Docker (Part B) itself and checks it with `hello-world`. |
-
-## 8. Decommissioning
+## 7. Decommissioning
 
 After grading, in the AWS Console: remove the faculty VPN peers (`remove-peer.sh`) while the instance exists; terminate the instance; release the Elastic IP; delete the EBS volumes; empty and delete the S3 bucket; delete the schedules, the IAM roles and policies, and the security groups (runbook, section 11). The Free plan ends about 27 April 2027 and AWS keeps data for 90 days afterwards; upgrading to the Paid plan charges every running resource to a card, so the clean-up is done first. The repository, without secrets, remains as documentation.
 
-## 9. Repository layout
+## 8. Repository layout
 
 ```
 coil-project-a/
@@ -344,5 +330,5 @@ coil-project-a/
   aws/              role and policy JSON files (no secrets)
   delay-tests/      region-delay.csv, vpn-delay.csv, raw/
   docs/             setup-guide.md, runbook.md, restore-guide.md, region-report.md, vpn-design.md,
-                    access-test.md, restore-test.md, dashboard-access-test.md, nmap/, restore-runs/
+                    access-test.md, restore-test.md, nmap/, restore-runs/
 ```
