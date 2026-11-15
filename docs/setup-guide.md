@@ -245,7 +245,7 @@ Each part states its objective, the procedure and how it was verified. Server-si
 
 | Item | Restore|
 |---|---|
-| Date | 8 Nov 2026 |
+| Date | 14 Nov 2026 |
 | Snapshot | `c6a723e4` |
 | Total restore time | **8 minutes** |
 | Result | **OK** |
