@@ -243,9 +243,9 @@ Each part states its objective, the procedure and how it was verified. Server-si
 3. Import the database dump, start Docker Compose, switch maintenance mode off, and check: Nextcloud status, seven accounts, three folders and a sample file.
 4. Record START and END times, and then terminate the instance, delete its security group and confirm that no volume remains (EC2 console).
 
-| Item | First restore (manual) | Second restore (scripts) |
+| Item | First restore (manual) |
 |---|---|---|
-| Date | 8 Nov 2026 | 14 Nov 2026 |
+| Date | 8 Nov 2026
 | Snapshot |`c6a723e4` |
 | Total restore time | **8 minutes** |
 | Result | OK.|
