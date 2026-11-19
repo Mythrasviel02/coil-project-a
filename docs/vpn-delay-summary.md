@@ -9,5 +9,5 @@
 
 | Country | Morning | Afternoon | Evening | Fastest to slowest |
 | --- | --- | --- | --- | --- |
-| Philippines | 302.0 | none | 226.0 | 34% **over 30%: explain** |
+| Philippines | none | none | 302.0 | 34% **over 30%: explain** |
 | Poland | 377.5 | 388.5 | 431.0 | 14% |
