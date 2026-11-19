@@ -1,15 +1,4 @@
 #!/usr/bin/env python3
-"""COIL Project A team dashboard generator: "Campus-to-Campus File Service" (AWS edition).
-
-Collects live checks and small result files, then writes ONE static HTML page
-(no JavaScript, no external files, so it works inside the VPN).
-   Live run (EC2 instance, as root, cron every 5 minutes):
-         sudo python3 /opt/coil/scripts/make-dashboard.py
-   Sample run (anywhere; every value is fake and clearly labelled):
-         python3 /opt/coil/scripts/make-dashboard.py --sample --out /tmp/dashboard-sample.html
-
-Uses only the Python standard library (3.12+). It never reads or prints passwords or keys.
-"""
 import argparse
 import csv
 import html
