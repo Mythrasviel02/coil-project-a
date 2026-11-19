@@ -1,7 +1,5 @@
 # Region delay summary
 
-Generated from delay-tests\region-measurement.csv. Runs with more than 5% loss are left out.
-
 | Region | Country | Median of runs (ms) | Runs | Days | Times of day | Worst loss | Fastest to slowest run |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ap-southeast-2 | Philippines | 302.0 | 2 | 2 | evening, morning | 0% | 300.0 to 304.0 (1%) |
