@@ -2,3 +2,5 @@ date,time,country,connection,median_ms,samples
 2026-11-18,13:32,Poland,home-wifi,388.5,100
 2026-11-18,21:31,Philippines,home-wifi,226.0,100
 2026-11-19,10:24,Philippines,home-wifi,302.0,100
+2026-11-18,18:36,Poland,home-wifi,431.0,96
+2026-11-19,13:18,Poland,home-wifi,377.5,98
