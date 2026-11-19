@@ -518,7 +518,7 @@ def render(data, cfg, sample):
 </div>
 <footer><div><a href="{esc(links['nextcloud'])}">Open Nextcloud</a><a href=" {esc(links['status_page'])}">Status page</a>
 <a href="{esc(links['repository'])}">Repository</a><a href="{esc(links['setup_guide'])}">Setup guide</a><a href="{esc(links['runbook'])}">Runbook</a></div>
-<div>Sample data only: made-up users and sample files, no real student or staff data. Reachable only through the COIL VPN.</div></footer>
+</footer>
 </main></body></html>
 """
 
