@@ -2,12 +2,12 @@
 
 | Country | First test median to the Sydney test address (ms) | VPN median to 10.8.0.1 (ms) | Difference (ms) | VPN runs | Days |
 | --- | --- | --- | --- | --- | --- |
-| Philippines | 304.0 | 302.0 | -2.0 | 1 | 1 |
-| Poland | 398.0 | 388.5 | -9.5 | 3 | 2 |
+| Philippines | 302.0 | 305.0 | +3.0 | 2 | 2 |
+| Poland | 402.0 | 388.5 | -13.5 | 3 | 2 |
 
 ## VPN median by time of day (local time of the person testing)
 
 | Country | Morning | Afternoon | Evening | Fastest to slowest |
 | --- | --- | --- | --- | --- |
-| Philippines | none | none | 302.0 | 0% |
+| Philippines | 308.0 | none | 302.0 | 2% |
 | Poland | 377.5 | 388.5 | 431.0 | 14% |
