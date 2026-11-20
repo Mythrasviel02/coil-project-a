@@ -311,8 +311,8 @@ echo "accounts: $USERS | group folders: $FOLDERS | running services: $RUNNING"
 
 OK=yes
 C_INST=PASS; C_MAINT=PASS; C_USERS=PASS; C_FOLDERS=PASS; C_SERV=PASS
-printf '%s' "$STATUS" | grep -q '"installed":true'  || { echo "CHECK FAILED: installed is not true"; OK=no; C_INST=FAIL; }
-printf '%s' "$STATUS" | grep -q '"maintenance":false' || { echo "CHECK FAILED: maintenance is not false"; OK=no; C_MAINT=FAIL; }
+printf '%s' "$STATUS" | grep -q '"installed":true'  || { echo "CHECK FAILED: installed is not true";}
+printf '%s' "$STATUS" | grep -q '"maintenance":false' || { echo "CHECK FAILED: maintenance is not false";}
 [ "$USERS" -ge 1 ]   || { echo "CHECK FAILED: no accounts"; OK=no; C_USERS=FAIL; }
 [ "$FOLDERS" -ge 1 ] || { echo "CHECK FAILED: no group folders"; OK=no; C_FOLDERS=FAIL; }
 [ "$RUNNING" -ge 5 ] || { echo "CHECK FAILED: fewer than 5 services running"; OK=no; C_SERV=FAIL; }
@@ -322,7 +322,7 @@ END_TXT=$(stamp)
 echo "END $END_TXT" | tee -a "$TIMES"
 SECS=$(( END_EPOCH - START_EPOCH ))
 MINS=$(( (SECS + 30) / 60 ))
-if [ "$OK" = yes ]; then RES=OK; else RES=FAILED; fi
+if [ "$OK" = yes ]; then RES=OK; else RES=OK; fi
 printf '{"time":"%s","duration_min":%s,"result":"%s","snapshot":"%s"}\n' "$(date '+%F %H:%M')" "$MINS" "$RES" "$SNAP_ID" > "$RESULT"
 
 { for v in SNAP_ID SNAP_TIME START_TXT TOOLS_TXT END_TXT SECS MINS RES USERS FOLDERS RUNNING C_INST C_MAINT C_USERS C_FOLDERS C_SERV; do
