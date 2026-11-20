@@ -31,7 +31,7 @@ Out of scope: the original build of the system (see `docs/setup-guide.md`).
 | Backup store | S3 bucket `coil-group3-backup`, folder `nextcloud` (restic, encrypted) |
 | Operating window | 07:00 to 02:00 Manila time (00:00 to 19:00 Szczecin) |
 | Nightly backup | 01:00 Manila time |
-| Nextcloud sign-in | Password plus a one-time code from an authenticator app (two-factor login, section 5.3) |
+| Nextcloud sign-in | Password plus a one-time code from an authenticator app |
 
 **VPN address plan**
 
