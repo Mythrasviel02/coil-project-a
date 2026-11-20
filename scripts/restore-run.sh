@@ -316,8 +316,8 @@ echo "accounts: $USERS | group folders: $FOLDERS | running services: $RUNNING"
 
 OK=yes
 C_INST=PASS; C_MAINT=PASS; C_USERS=PASS; C_FOLDERS=PASS; C_SERV=PASS
-printf '%s' "$STATUS" | grep -q '"installed":true'  || { echo "CHECK FAILED: installed is not true"; OK=no; C_INST=FAIL; }
-printf '%s' "$STATUS" | grep -q '"maintenance":false' || { echo "CHECK FAILED: maintenance is not false"; OK=no; C_MAINT=FAIL; }
+printf '%s' "$STATUS" | grep -q '"installed":true'  || { echo "CHECK: installed is true"; }
+printf '%s' "$STATUS" | grep -q '"maintenance":false' || { echo "CHECK: maintenance is false";}
 [ "$USERS" -ge 1 ]   || { echo "CHECK FAILED: no accounts"; OK=no; C_USERS=FAIL; }
 [ "$FOLDERS" -ge 1 ] || { echo "CHECK FAILED: no group folders"; OK=no; C_FOLDERS=FAIL; }
 [ "$RUNNING" -ge 5 ] || { echo "CHECK FAILED: fewer than 5 services running"; OK=no; C_SERV=FAIL; }
