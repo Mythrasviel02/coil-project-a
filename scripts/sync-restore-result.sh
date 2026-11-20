@@ -45,6 +45,11 @@ try:
     int(d["duration_min"])
 except (TypeError, ValueError):
     sys.exit("'duration_min' must be a number, not %r." % d["duration_min"])
+if "duration_s" in d:
+    try:
+        int(d["duration_s"])
+    except (TypeError, ValueError):
+        sys.exit("'duration_s' must be a number, not %r." % d["duration_s"])
 if not re.match(r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$", str(d["time"])):
     sys.exit("'time' must look like 2026-11-08 10:33, not %r." % d["time"])
 print("Result file is valid: %s, %s min, snapshot %s, time %s" % (d["result"], d["duration_min"], d["snapshot"], d["time"]))
