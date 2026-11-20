@@ -25,11 +25,6 @@ Fastest to slowest run: Szczecin 398 to 406 ms (2%), Mati 300 to 304 ms (1%). Th
 
 Three VPN runs per country on two days (`docs/vpn-delay-summary.md`). The VPN adds no noticeable delay: the differences are smaller than the variation between times of day (Szczecin 377.5 ms in the morning to 431 ms in the evening, 14%; Mati 302 to 315 ms, 4%).
 
-## Checks for the fixed Region
-
-1. **Price:** t3.small in ap-southeast-2 (Linux, On-Demand) costs about 0.026 USD per hour. At our operating window of 19 hours a day (07:00 to 02:00) this is about 15 USD per month for the instance, paid from the Free plan credit.
-2. **Free plan:** `aws ec2 describe-instance-types --instance-types t3.small --region ap-southeast-2 --filters Name=free-tier-eligible,Values=true --query "InstanceTypes[].InstanceType" --output text` prints [to be completed: expected `t3.small`].
-
 ## Statement
 
 The Region is fixed to ap-southeast-2 (Sydney) because our AWS Free plan account cannot change Region. The median delay is 402 ms from Szczecin and 302 ms from Mati, which means that opening a folder or uploading a file takes a little longer for the Polish campus, but it is acceptable for sharing documents.
