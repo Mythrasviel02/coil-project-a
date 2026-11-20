@@ -375,10 +375,8 @@ The AWS Free plan ends about 27 April 2027, and AWS keeps data for 90 days after
 | `docs/region-summary.md` | Delay to Sydney: runs, times of day and spread per country |
 | `docs/vpn-delay-summary.md` | Delay through the VPN compared with the first test, by time of day |
 | `docs/vpn-design.md` | VPN design, addresses and firewall rules |
-| `docs/access-test.md` | Who can see which folder |
 | `docs/restore-test.md` | The timed restore test |
 | `docs/restore-guide.md` | The automated restore, publish and browser-demonstration procedure, with all scripts |
 | `docs/restore-runs/` | One record per scripted restore (times, checks, snapshot) |
 | `docs/nmap/` | Port scan from outside the VPN |
-| `aws/` | Copies of the AWS role and policy JSON files (no secrets) |
 | `hardening/` | Copies of the SSH, fail2ban and ufw settings |
