@@ -2,7 +2,7 @@
 
 **Project:** Campus-to-Campus File Service (COIL Project A), Group 3
 **Region:** ap-southeast-2 (Asia Pacific, Sydney)
-**Period:** 28 October to 6 November 2026
+**Period:** 28 October to 20 November 2026
 
 ## Method
 
