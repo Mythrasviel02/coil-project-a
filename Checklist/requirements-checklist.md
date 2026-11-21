@@ -1,7 +1,6 @@
 # Minimum requirements: status and proof (Project A, Group 3)
 
-Repository: https://github.com/Mythrasviel02/coil-project-a . Links marked VPN open only with the WireGuard VPN connected.
-**Status:** Met = proof exists. **To confirm** = fill in or check before 2 December 2026, then change it to Met and add the proof link.
+Repository: https://github.com/Mythrasviel02/coil-project-a.
 
 ## Project A minimum requirements
 
