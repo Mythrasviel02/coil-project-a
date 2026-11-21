@@ -363,7 +363,7 @@ The AWS Free plan ends about 27 April 2027, and AWS keeps data for 90 days after
 
 | File | Content |
 |---|---|
-| [docs/setup-guide.md](/docs/setup-guide.md) | How the system was built, with values and test results |
+| [`docs/setup-guide.md`](/docs/setup-guide.md) | How the system was built, with values and test results |
 | `docs/region-report.md` | Region choice and delay medians from both countries |
 | `docs/region-summary.md` | Delay to Sydney: runs, times of day and spread per country |
 | `docs/vpn-delay-summary.md` | Delay through the VPN compared with the first test, by time of day |
