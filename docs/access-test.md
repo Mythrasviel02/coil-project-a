@@ -38,11 +38,3 @@
 | pl-member1 | Both campuses | yes | yes | yes | yes |
 | fac-dorsu | Mati, Szczecin, Both campuses | yes | yes | no | no |
 | fac-mus | Mati, Szczecin, Both campuses | yes | yes | no | no |
-
-## Cross-campus test
-
-| Step | Expected | Proof |
-|---|---|---|
-| A Polish member uploads a sample file to "Both campuses" | The upload succeeds | [Pass](/) |
-| A Mati member opens the same file through the VPN | The file opens | [Pass](/) |
-| Both faculty members open the same file | It opens; they cannot upload or delete | [Pass](/) |
