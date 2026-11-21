@@ -120,4 +120,4 @@ Kuma is published only on 127.0.0.1:3001 and 10.8.0.20:3001. SSH is key-only, fa
 
 ## 8. Tests
 
-See task 10 (Nmap, docs/nmap/) and the VPN checks in the weekly reports.
+See task 10 (Nmap, ['docs/nmap/'](/docs/nmap/) and the VPN checks in the weekly reports.
