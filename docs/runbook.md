@@ -8,13 +8,11 @@
 | **Audience** | Team members who operate the service, and course instructors |
 | **Related** | [setup-guide.md](setup-guide.md) (how the system was built) |
 
-> **Data and security rules.** The service holds test data only (made-up users and sample files). Passwords, private keys, AWS access keys, tokens, WireGuard client files, the `.env` file and the restic password are never stored in Git or sent in a group chat. Run `git status` before every commit.
-
 ## 1. Purpose and scope
 
 This runbook describes how to operate, check, back up, restore, maintain and troubleshoot the service. Each procedure states when to use it, the steps, and the expected result. Procedures that need a terminal show the commands in code blocks; all other procedures are performed in a web console or application.
 
-Out of scope: the original build of the system (see `docs/setup-guide.md`).
+Out of scope: the original build of the system (see [setup-guide.md](setup-guide.md)).
 
 ## 2. System reference
 
@@ -47,7 +45,7 @@ Out of scope: the original build of the system (see `docs/setup-guide.md`).
 
 | Method | How to reach it | Used for |
 |---|---|---|
-| AWS Console | https://console.aws.amazon.com, Region **Asia Pacific (Sydney)** (top right), | Instance, schedules, security groups, S3, billing, budgets |
+| AWS Console | https://console.aws.amazon.com, Region **Asia Pacific (Sydney)**, | Instance, schedules, security groups, S3, billing, budgets |
 | Nextcloud | https://10.8.0.1 (VPN connected) | Users, groups, team folders, sharing settings, deleted files |
 | Dashboard | https://10.8.0.1/dashboard/ (VPN connected) | Service health, backup, restore test, delay, accounts |
 | Uptime Kuma | http://10.8.0.20:3001 (VPN connected) | Monitors, alerts, status page, maintenance window |
@@ -236,16 +234,12 @@ Each of the seven accounts must report two-factor authentication as enabled, wit
 
 ### 6.1 Restore the whole server on a test instance
 
-The backup is a restic repository of encrypted chunks. It can be restored only with restic and the restic password, so the AWS Console provides the instance and the terminal, and the restore itself runs as a script. The complete procedure, with all scripts, is `docs/restore-guide.md`. Summary:
-
 1. **Create the restore instance.** Either run `bash restore-launch.sh` in CloudShell (after **Actions > Upload files** for the scripts), or create it in the Console: **EC2 > Launch instance**, name `coil-restore`, Ubuntu Server 24.04 LTS, t3.small, no key pair, the same VPC and subnet as `coil-vm` with **Auto-assign public IP: Enable**, a new security group `coil-restore-sg` **with all inbound rules removed**, a 20 GiB encrypted gp3 volume, IAM instance profile `coil-ec2-profile`, **Metadata version: V2 only**, **Credit specification: Standard**.
 2. **Open its terminal:** EC2 > Instances > `coil-restore` > **Connect > Session Manager > Connect**. If Session Manager is unavailable, add a temporary TCP 22 rule for your own IP under the security group's **Inbound rules** and remove it afterwards.
 3. **Run the restore** (Server terminal on the restore instance): `sudo -i`, then `/root/restore-run.sh`. Confirm with `RESTORE`, then enter the restic password and, optionally, a GitHub token. After about 8 to 15 minutes the script prints `Result: OK` and the restore time, and pushes `dashboard/restore-test.json` to GitHub.
 4. **Show the result on the dashboard** (Server terminal on `coil-vm`, as `sysadmin`): `cd /opt/coil && bash scripts/sync-restore-result.sh`. The dashboard's Last backup card then shows the restore test.
 5. **Optional browser demonstration:** in the Console, EC2 > **Security Groups** > `coil-restore-sg` > **Inbound rules > Edit inbound rules > Add rule**: type **HTTPS**, source **My IP**, **Save rules**. In the restore instance's terminal run `/root/restore-browser.sh on 120`, which prints the link and a test password. Open `https://<public IP of coil-restore>` (shown on the instance's Details tab), accept the certificate warning (**Advanced > Proceed**) and sign in. The script switches two-factor login off for the demonstration user on the restored copy, so no authenticator code is requested; production keeps two-factor login enabled. Afterwards delete the HTTPS rule.
 6. **Remove all test resources:** EC2 > Instances > `coil-restore` > **Instance state > Terminate instance**; then **Security Groups** > `coil-restore-sg` > **Actions > Delete security group**. Confirm that only `coil-vm` remains under Instances, only `coil-vm-root` and `coil-data` under Volumes, and only one Elastic IP. Perform this step only after the result is on `coil-vm`.
-
-**Restrictions.** WireGuard must never be started on the restore instance, because it holds a copy of the production keys. If the push to GitHub is refused, keep the instance, create a new token (repository owner account, Contents: Read and write) and run `/root/restore-run.sh --publish`.
 
 ---
 
@@ -276,7 +270,7 @@ Uptime Kuma runs on the Polish VM (10.8.0.20, port 3001) and starts automaticall
 
 1. From a computer outside the VPN (WireGuard disconnected), scan the Elastic IP. In Zenmap choose the profile **Intense scan, all TCP ports**; the equivalent command is `nmap -Pn -p 1-65535 ELASTIC-IP`.
 2. Expected result: all ports are `filtered` (no response).
-3. Save the output in `docs/nmap/` (GitHub: **Add file > Upload files**). The scan of 12 November 2026 (Nmap 7.80, Windows, home connection in Szczecin) found all 65535 TCP ports filtered.
+3. Save the output in [/docs/nmap](/docs/nmap/)(GitHub: **Add file > Upload files**). The scan of 12 November 2026 (Nmap 7.80, Windows, home connection in Szczecin) found all 65535 TCP ports filtered.
 
 **Update the dashboard card.** The dashboard reads `/var/lib/coil/portscan.json` on the cloud VM, not the repository. After each new scan, on the cloud VM as `sysadmin`:
 ```
@@ -305,7 +299,7 @@ Open https://10.8.0.1/dashboard/ with the VPN connected. The page is rebuilt eve
 | Mati, Philippines | 302 (runs 300 to 304, loss 0%) | 308 | 302 to 315 |
 | Szczecin, Poland | 402 (runs 398 to 406, loss 0%) | 388.5 | 377.5 to 431 (slowest in the evening) |
 
-**Repeat the VPN delay test** (for example after a change to the instance or the VPN): connect the VPN, run 100 pings to 10.8.0.1 (`ping -n 100 10.8.0.1` on Windows, `ping -c 100 10.8.0.1` on Linux), take the median, and add one row to `delay-tests/vpn-delay.csv` in the format `date,time,country,connection,median_ms,samples` (edit it on GitHub). The dashboard recalculates the medians within 5 minutes after `git pull` on the cloud VM.
+**Repeat the VPN delay test** (for example after a change to the instance or the VPN): connect the VPN, run 100 pings to 10.8.0.1 (`ping -n 100 10.8.0.1` on Windows, `ping -c 100 10.8.0.1` on Linux), take the median, and add one row to [/delay-tests/vpn-delay.csv](/delay-tests/vpn-delay.csv) in the format `date,time,country,connection,median_ms,samples`. The dashboard recalculates the medians within 5 minutes after `git pull` on the cloud VM.
 
 To rebuild immediately: Systems Manager > Run Command with `python3 /opt/coil/scripts/make-dashboard.py`, or in a Server terminal `sudo python3 /opt/coil/scripts/make-dashboard.py`.
 
