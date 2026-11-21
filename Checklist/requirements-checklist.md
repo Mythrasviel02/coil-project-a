@@ -7,23 +7,23 @@ Repository: https://github.com/Mythrasviel02/coil-project-a
 | # | Requirement | Status | Proof |
 |---|---|---|---|
 | 1 | All four members use Nextcloud over HTTPS through the VPN from their own laptops in both countries | To confirm | Dashboard line "WireGuard peers" (VPN): https://10.8.0.1/dashboard/ ; [`docs/access-test.md`](/docs/access-test.md)|
-| 2 | Group folders for Mati, Szczecin and both campuses, with the right access for each member | Met | Dashboard "Group folders" (VPN); `docs/access-test.md` |
-| 3 | Both faculty members can log in with their own accounts and open the shared files | To confirm | `docs/dashboard-access-test.md`; faculty reply |
-| 4 | Uptime Kuma status page with checks for Nextcloud and the server, and one alert that was tested | To confirm | http://10.8.0.20:3001/status/coil (VPN); screenshot of the DOWN and UP messages |
-| 5 | Nextcloud restored on a fresh VM from the backup, with the time it took | Met | 7 min 45 s: `docs/restore-runs/2026-11-20_2114.md`; `docs/restore-test.md` |
-| 6 | Short report on the region choice and the delay test results | Met | `docs/region-report.md`, `docs/region-summary.md`, `docs/vpn-delay-summary.md` |
+| 2 | Group folders for Mati, Szczecin and both campuses, with the right access for each member | Met |  [`docs/access-test.md`](/docs/access-test.md) |
+| 3 | Both faculty members can log in with their own accounts and open the shared files | To confirm | [`docs/dashboard-access-test.md`](/docs/dashboard-access-test.md); faculty reply |
+| 4 | Uptime Kuma status page with checks for Nextcloud and the server, and one alert that was tested | Met | http://10.8.0.20:3001/status/coil (VPN); screenshot of the DOWN and UP messages |
+| 5 | Nextcloud restored on a fresh VM from the backup, with the time it took | Met | 8 min 21 s: [`docs/restore-runs/2026-11-21_0530.md`](/docs/restore-runs/2026-11-21_0530.md); [`docs/restore-test.md`](/docs/restore-test.md) |
+| 6 | Short report on the region choice and the delay test results | Met | [`docs/region-report.md`](/docs/region-report.md), [`docs/region-summary.md`](/docs/region-summary.md), [`docs/vpn-delay-summary.md`](docs/vpn-delay-summary.md) |
 
 ## Items every project includes
 
 | Requirement | Status | Proof |
 |---|---|---|
-| Safe admin access: SSH with keys only, through the VPN, with ufw and fail2ban | To confirm | `hardening/`; outputs of `ufw status verbose` and `fail2ban-client status sshd` |
-| Only the planned ports: port scan from outside the VPN | Met | `docs/nmap/README.md` (all 65535 TCP ports filtered) |
-| Backups that work: nightly, kept outside the server, one restore test with its time | Met | Dashboard "Last backup" (VPN); `docs/restore-test.md` |
+| Safe admin access: SSH with keys only, through the VPN, with ufw and fail2ban | To confirm | [`hardening/`](/hardening/); outputs of `ufw status verbose` and `fail2ban-client status sshd` |
+| Only the planned ports: port scan from outside the VPN | Met | [`docs/nmap/README.md`](/docs/nmap/README.md) (all 65535 TCP ports filtered) |
+| Backups that work: nightly, kept outside the server, one restore test with its time | Met | [Dashboard "Last backup"](https://10.8.0.1/dashboard/)(VPN); [`docs/restore-test.md`](/docs/restore-test.md) |
 | Team dashboard | Met | https://10.8.0.1/dashboard/ (VPN) |
-| Faculty access: both faculty members can open the dashboard and the system | To confirm | Faculty reply; `docs/dashboard-access-test.md` |
-| Documentation: setup guide and runbook | Met | `docs/setup-guide.md`, `docs/runbook.md` |
-| Teamwork records: weekly progress reports and the shared repository | To confirm | Progress reports of Check-ins 1 to 5; the repository commit history |
+| Faculty access: both faculty members can open the dashboard and the system | To confirm | [`docs/dashboard-access-test.md`](/docs/dashboard-access-test.md) |
+| Documentation: setup guide and runbook | Met | [`docs/setup-guide.md`](/docs/setup-guide.md), [`docs/runbook.md`](/docs/runbook.md) |
+| Teamwork records: weekly progress reports and the shared repository | Met | [Progress reports of Check-ins 1 to 5](https://drive.google.com/drive/folders/12HxbL04D1yE5lL4vu2yje5CthUSxQQ26?usp=drive_link) |
 
 ## Extra item for a higher grade
 
