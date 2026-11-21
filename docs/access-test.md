@@ -4,7 +4,7 @@
 
 **Tested on:** [November 21, 2026] through the VPN at https://10.8.0.1.
 
-**Tested by:** [`Mayo E. Nugas -DORSU and Adam Jelonek -MUS`]
+**Tested by:** `Mayo E. Nugas -DORSU and Adam Jelonek -MUS`
 
 
 ## Accounts used
