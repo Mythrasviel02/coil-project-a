@@ -39,7 +39,7 @@
 
 The cells show the expected result. Change a cell only if the real result is different, and then write what happened.
 
-## Cross-campus test (the live demo)
+## Cross-campus test
 
 | Step | Expected | Result |
 |---|---|---|
