@@ -6,7 +6,7 @@
 | **Team** | Group 3: DOrSU (Philippines) and Maritime University of Szczecin (Poland) |
 | **Document** | Operations runbook, version 1.0, November 2026 |
 | **Audience** | Team members who operate the service, and course instructors |
-| **Related** | | Related | [setup-guide.md](setup-guide.md) (how the system was built) |
+| **Related** | [setup-guide.md](setup-guide.md) (how the system was built) |
 
 > **Data and security rules.** The service holds test data only (made-up users and sample files). Passwords, private keys, AWS access keys, tokens, WireGuard client files, the `.env` file and the restic password are never stored in Git or sent in a group chat. Run `git status` before every commit.
 
