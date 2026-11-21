@@ -270,7 +270,7 @@ Uptime Kuma runs on the Polish VM (10.8.0.20, port 3001) and starts automaticall
 
 1. From a computer outside the VPN (WireGuard disconnected), scan the Elastic IP. In Zenmap choose the profile **Intense scan, all TCP ports**; the equivalent command is `nmap -Pn -p 1-65535 ELASTIC-IP`.
 2. Expected result: all ports are `filtered` (no response).
-3. Save the output in [/docs/nmap](/docs/nmap/)(GitHub: **Add file > Upload files**). The scan of 12 November 2026 (Nmap 7.80, Windows, home connection in Szczecin) found all 65535 TCP ports filtered.
+3. Save the output in [/docs/nmap](/docs/nmap/) (GitHub: **Add file > Upload files**). The scan of 12 November 2026 (Nmap 7.80, Windows, home connection in Szczecin) found all 65535 TCP ports filtered.
 
 **Update the dashboard card.** The dashboard reads `/var/lib/coil/portscan.json` on the cloud VM, not the repository. After each new scan, on the cloud VM as `sysadmin`:
 ```
@@ -292,7 +292,7 @@ Open https://10.8.0.1/dashboard/ with the VPN connected. The page is rebuilt eve
 | Accounts, group folders | live query of Nextcloud | requires `/usr/local/bin/occ` to be an executable file whose first line is `#!/usr/bin/env bash` |
 | Uptime, monitors | Uptime Kuma | section 7.1 |
 
-**Reference values for the delay charts** (from `docs/region-summary.md` and `docs/vpn-delay-summary.md`). A result far outside these ranges points to a problem with the network path, the VPN or the instance.
+**Reference values for the delay charts** (from [docs/region-summary.md](/docs/region-summary.md) and `docs/vpn-delay-summary.md`). A result far outside these ranges points to a problem with the network path, the VPN or the instance.
 
 | From | First test, no VPN (ms) | Through the VPN to 10.8.0.1 (ms) | Range through the VPN by time of day (ms) |
 |---|---|---|---|
@@ -363,7 +363,7 @@ The AWS Free plan ends about 27 April 2027, and AWS keeps data for 90 days after
 
 | File | Content |
 |---|---|
-| `docs/setup-guide.md` | How the system was built, with values and test results |
+| [docs/setup-guide.md](docs/setup-guide.md) | How the system was built, with values and test results |
 | `docs/region-report.md` | Region choice and delay medians from both countries |
 | `docs/region-summary.md` | Delay to Sydney: runs, times of day and spread per country |
 | `docs/vpn-delay-summary.md` | Delay through the VPN compared with the first test, by time of day |
