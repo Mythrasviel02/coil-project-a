@@ -24,8 +24,6 @@
 | Szczecin | no access | read, write, share, delete | read only |
 | Both campuses | read, write, share, delete | read, write, share, delete | read only |
 
-The dashboard card "Group folders" shows the same table as configured in Nextcloud.
-
 ## Results
 
 | Account | Folder | Sees folder | Opens a file | Uploads | Deletes | Proof |
