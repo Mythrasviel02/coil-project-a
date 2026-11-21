@@ -23,7 +23,7 @@ Repository: https://github.com/Mythrasviel02/coil-project-a
 | Team dashboard | Met | https://10.8.0.1/dashboard/ (VPN) |
 | Faculty access: both faculty members can open the dashboard and the system | To confirm | [`docs/dashboard-access-test.md`](/docs/dashboard-access-test.md) |
 | Documentation: setup guide and runbook | Met | [`docs/setup-guide.md`](/docs/setup-guide.md), [`docs/runbook.md`](/docs/runbook.md) |
-| Teamwork records: weekly progress reports and the shared repository | Met | [Progress reports of Check-ins 1 to 5](https://drive.google.com/drive/folders/12HxbL04D1yE5lL4vu2yje5CthUSxQQ26?usp=drive_link) |
+| Teamwork records: weekly progress reports and the shared repository | Met | [Progress reports of Check-ins 1 to 5](https://drive.google.com/drive/folders/12HxbL04D1yE5lL4vu2yje5CthUSxQQ26?usp=drive_link) and [Coil Project A Repository](https://github.com/Mythrasviel02/coil-project-a/) |
 
 ## Extra item for a higher grade
 
