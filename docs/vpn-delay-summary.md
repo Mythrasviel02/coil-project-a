@@ -1,5 +1,5 @@
 # Delay through the VPN compared with the first tests (ap-southeast-2)
-Data are from [`delay-test/region-delay.csv`](/delay-test/region-delay.csv) and [`delay-test/vpn-delay.csv`](/delay-test/vpn-delay.csv)
+Data are from [`delay-test/region-delay.csv`](/delay-tests/region-delay.csv) and [`delay-test/vpn-delay.csv`](/delay-tests/vpn-delay.csv)
 
 | Country | First test median to the Sydney test address (ms) | VPN median to 10.8.0.1 (ms) | Difference (ms) | VPN runs | Days |
 | --- | --- | --- | --- | --- | --- |
