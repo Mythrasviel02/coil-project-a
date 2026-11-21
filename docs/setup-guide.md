@@ -254,10 +254,10 @@ The VPN adds no noticeable delay: the differences between the first test and the
 
 | Item | Latest restore |
 |---|---|
-| Date | 20 Nov 2026 |
+| Date | 21 Nov 2026 [`2026-11-21_0530.md`](/docs/restore-runs/2026-11-21_0530.md) |
 | Snapshot | `d1713da0` (backup time 2026-11-21 01:00:03, Manila time) |
-| START / TOOLS-READY / END | 21:06:16 / 21:07:30 / 21:14:01 (Manila time) |
-| Total restore time | **7 minutes 45 seconds** |
+| START / TOOLS-READY / END | 2026-11-21 05:21:55 / 2026-11-21 05:22:51 / 2026-11-21 05:30:16 (Manila time) |
+| Total restore time | **8 min 21 s** |
 | Checks | status.php `installed:true` and `maintenance:false`, 7 accounts, 3 group folders, 5 services running: all passed |
 | Result | **OK** |
 
