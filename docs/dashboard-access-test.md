@@ -27,7 +27,7 @@
 ## Results
 
 | Person | Country | Date and time | WireGuard connected | Dashboard opened | Nextcloud opened with own account | Proof |
-|---|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|---|
 | Mayo Nugas | Philippines | November 20, 2026 | [yes] | [yes] | [yes] | [`checklist/screenshot/ph-member1-open.png`](/checklist/screenshot/ph-member1-open.png) |
 | Bonnel Jhon Catipay | Philippines | November 20, 2026 | [yes] | [yes] | [yes] | [`checklist/screenshot/ph-member2-open.png`](/checklist/screenshot/ph-member2-open.png) |
 | Adam Jelonek | Poland | November 20, 2026 | [yes/no] | [yes] | [yes] | [`checklist/screenshot/pl-member1-open.png`](/checklist/screenshot/pl-member1-open.png) |
