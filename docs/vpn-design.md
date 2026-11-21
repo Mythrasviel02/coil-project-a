@@ -40,15 +40,15 @@ simplicity and deliver each file privately.
 
 ## 3. Peers
 
-| Peer name | Person or device | VPN address | Device | Delivered on | Removed |
-| --- | --- | --- | --- | --- | --- |
-| ph-member1 | Mayo E. Nugas | 10.8.0.2 | Windows 11 PC | November 1, 2026 | end of COIL |
-| ph-member2 | Bonnel Jhon I. Catipay | 10.8.0.3 | Windows laptop | November 1, 2026  | end of COIL |
-| pl-member1 | Jędrzej Gąsiorowski | 10.8.0.4 | Windows 11 laptop | November 1, 2026  | end of COIL |
-| pl-member2 | Adam Jelonek | 10.8.0.5 | Windows 11 PC | November 1, 2026  | end of COIL |
-| fac-dorsu | Ar-Jay R. Sacay, MIT | 10.8.0.10 | OS | November 20, 2026  | end of COIL |
-| fac-mus | Dr. Paweł Frankowski | 10.8.0.11 | OS | November 20, 2026  | end of COIL |
-| kuma | Uptime Kuma VM, Szczecin | 10.8.0.20 | Ubuntu 26.04 LTS VM (VirtualBox) | November 1, 2026  | end of COIL |
+| Peer name | Person or device | VPN address | Device |
+| --- | --- | --- | --- |
+| ph-member1 | Mayo E. Nugas | 10.8.0.2 | Windows 11 PC |
+| ph-member2 | Bonnel Jhon I. Catipay | 10.8.0.3 | Windows laptop |
+| pl-member1 | Jędrzej Gąsiorowski | 10.8.0.4 | Windows 11 laptop |
+| pl-member2 | Adam Jelonek | 10.8.0.5 | Windows 11 PC |
+| fac-dorsu | Ar-Jay R. Sacay, MIT | 10.8.0.10 | OS |
+| fac-mus | Dr. Paweł Frankowski | 10.8.0.11 | OS |
+| kuma | Uptime Kuma VM, Szczecin | 10.8.0.20 | Ubuntu 26.04 LTS VM (VirtualBox) |
 
 ## 4. Peer settings
 
