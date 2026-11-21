@@ -51,7 +51,6 @@ simplicity and deliver each file privately.
 | pl-member2 | PL NAME 2 | 10.8.0.5 | LAPTOP OS | DATE | end of COIL |
 | fac-dorsu | Ar-Jay R. Sacay, MIT | 10.8.0.10 | OS | DATE | end of COIL |
 | fac-mus | Dr. Paweł Frankowski | 10.8.0.11 | OS | DATE | end of COIL |
->>>>>>> 57d834ba07c6626777757fde2aed6aaff245ea71
 | kuma | Uptime Kuma VM, Szczecin | 10.8.0.20 | Ubuntu 26.04 LTS VM (VirtualBox) | DATE | end of COIL |
 
 ## 4. Peer settings
