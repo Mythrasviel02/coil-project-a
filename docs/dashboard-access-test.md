@@ -10,7 +10,7 @@
 | Mayo Nugas | Member, Mati (DOrSU BSIT) | `ph-member1` | 10.8.0.2 or 10.8.0.3 | [November 1, 2026] | [Mayo Nugas] |
 | Bonnel Jhon Catipay | Member, Mati (DOrSU BSIT) | `ph-member2` | 10.8.0.2 or 10.8.0.3 | [November 1, 2026] | [Mayo Nugas] |
 | Adam Jelonek | Member, Szczecin (Teleinformatics) | `pl-member1` | 10.8.0.4 or 10.8.0.5 | [November 1, 2026] | [Mayo Nugas] |
-| Jędrzej Gąsiorowski | Member, Szczecin (Teleinformatics) | `pl-member2` | 10.8.0.4 or 10.8.0.5 | [November 1, 2026d] | [Mayo Nugas] |
+| Jędrzej Gąsiorowski | Member, Szczecin (Teleinformatics) | `pl-member2` | 10.8.0.4 or 10.8.0.5 | [November 1, 2026] | [Mayo Nugas] |
 | Ar-Jay R. Sacay, MIT | Faculty, DOrSU BSIT Program | `fac-dorsu` | 10.8.0.10 or 10.8.0.11 | [November 20, 2026] | [Mayo Nugas] |
 | Dr. Paweł Frankowski | Faculty, Maritime University of Szczecin | `fac-mus` | 10.8.0.10 or 10.8.0.11 | [November 20, 2026] | [Adam Jelonek] |
 
