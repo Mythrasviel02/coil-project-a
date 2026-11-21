@@ -6,7 +6,7 @@
 | **Team** | Group 3: DOrSU (Philippines) and Maritime University of Szczecin (Poland) |
 | **Document** | Operations runbook, version 1.0, November 2026 |
 | **Audience** | Team members who operate the service, and course instructors |
-| **Related** | [setup-guide.md](setup-guide.md) (how the system was built) |
+| **Related** | [`setup-guide.md`](setup-guide.md) (how the system was built) |
 
 ## 1. Purpose and scope
 
