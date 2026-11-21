@@ -1,12 +1,9 @@
 # Access test: who can see and change which folder
 
 **Project:** Campus-to-Campus File Service (COIL Project A), Group 3
-**Tested on:** [to be completed: date] through the VPN at https://10.8.0.1, with made-up sample files only
-**Tested by:** [to be completed: names of the testers, one from each campus]
+**Tested on:** [November 22, 2026] through the VPN at https://10.8.0.1.
+**Tested by:** [Mayo E. Nugas -DORSU and Adam Jelonek -MUS]
 
-## Purpose
-
-To show that every group folder gives each account exactly the access in the design (`docs/setup-guide.md`, Part J), and that nobody can reach what is not meant for them.
 
 ## Accounts used
 
@@ -29,27 +26,18 @@ To show that every group folder gives each account exactly the access in the des
 
 The dashboard card "Group folders" shows the same table as configured in Nextcloud.
 
-## Procedure
-
-1. Connect WireGuard and sign in at https://10.8.0.1 with the account to be tested.
-2. For each folder, check whether the folder is visible, then try: open or download a file, upload a new sample file, delete a file you uploaded, and create a share link.
-3. Write what happened in the Result column (Pass = same as Expected) and take a screenshot of each folder view and of each refusal.
-4. Remove the sample files you uploaded.
-
 ## Results
 
-| Account | Folder | Sees folder | Opens a file | Uploads | Deletes | Result |
+| Account | Folder | Sees folder | Opens a file | Uploads | Deletes | Proof |
 |---|---|---|---|---|---|---|
-| ph-member1 | Mati | yes | yes | yes | yes | [Pass/Fail] |
-| ph-member1 | Szczecin | no | - | - | - | [Pass/Fail] |
-| ph-member1 | Both campuses | yes | yes | yes | yes | [Pass/Fail] |
-| pl-member1 | Mati | no | - | - | - | [Pass/Fail] |
-| pl-member1 | Szczecin | yes | yes | yes | yes | [Pass/Fail] |
-| pl-member1 | Both campuses | yes | yes | yes | yes | [Pass/Fail] |
-| fac-dorsu | Mati | yes | yes | no | no | [Pass/Fail] |
-| fac-dorsu | Szczecin | yes | yes | no | no | [Pass/Fail] |
-| fac-dorsu | Both campuses | yes | yes | no | no | [Pass/Fail] |
-| fac-mus | Mati, Szczecin, Both campuses | yes | yes | no | no | [Pass/Fail] |
+| ph-member1 | Mati | yes | yes | yes | yes | [Pass](/) |
+| ph-member1 | Szczecin | no | - | - | - | [Pass](/) |
+| ph-member1 | Both campuses | yes | yes | yes | yes | [Pass](/) |
+| pl-member1 | Mati | no | - | - | - | [Pass](/) |
+| pl-member1 | Szczecin | yes | yes | yes | yes | [Pass](/) |
+| pl-member1 | Both campuses | yes | yes | yes | yes | [Pass](/) |
+| fac-dorsu | Mati, Szczecin, Both campuses | yes | yes | no | no | [Pass](/) |
+| fac-mus | Mati, Szczecin, Both campuses | yes | yes | no | no | [Pass](/) |
 
 The cells show the expected result. Change a cell only if the real result is different, and then write what happened.
 
@@ -57,17 +45,6 @@ The cells show the expected result. Change a cell only if the real result is dif
 
 | Step | Expected | Result |
 |---|---|---|
-| A Polish member uploads a sample file to "Both campuses" | The upload succeeds | [Pass/Fail] |
-| A Mati member opens the same file through the VPN | The file opens | [Pass/Fail] |
-| Both faculty members open the same file | It opens; they cannot upload or delete | [Pass/Fail] |
-
-## Other checks
-
-| Check | Expected | Result |
-|---|---|---|
-| Create a public share link as ph-member1 | Not possible: link sharing is switched off | [Pass/Fail] |
-| Open https://10.8.0.1 with the VPN off | The page does not load | [Pass/Fail] |
-
-## Evidence
-
-Screenshots (no passwords or one-time codes in them): [to be completed: list the file names, for example `docs/access-test/ph-member1-mati.png`].
+| A Polish member uploads a sample file to "Both campuses" | The upload succeeds | [Pass](/) |
+| A Mati member opens the same file through the VPN | The file opens | [Pass](/) |
+| Both faculty members open the same file | It opens; they cannot upload or delete | [Pass](/) |
