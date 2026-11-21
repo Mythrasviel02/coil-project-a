@@ -311,7 +311,7 @@ occ user:list --output=json | python3 -c 'import sys,json; print("\n".join(json.
 
 ## 6. Decommissioning
 
-After grading, in the AWS Console: remove the faculty VPN peers (`remove-peer.sh`) while the instance exists; terminate the instance; release the Elastic IP; delete the EBS volumes; empty and delete the S3 bucket; delete the schedules, the IAM roles and policies, and the security groups (runbook, section 11). The Free plan ends about 27 April 2027 and AWS keeps data for 90 days afterwards; upgrading to the Paid plan charges every running resource to a card, so the clean-up is done first. The repository, without secrets, remains as documentation.
+After grading, in the AWS Console: remove the faculty VPN peers (`remove-peer.sh`) while the instance exists; terminate the instance; release the Elastic IP; delete the EBS volumes; empty and delete the S3 bucket; delete the schedules, and the security groups (runbook, section 11). The Free plan ends about 27 April 2027 and AWS keeps data for 90 days afterwards; upgrading to the Paid plan charges every running resource to a card, so the clean-up is done first. The repository, without secrets, remains as documentation.
 
 ## 7. Repository layout
 
