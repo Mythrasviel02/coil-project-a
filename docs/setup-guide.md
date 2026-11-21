@@ -14,7 +14,7 @@
 This guide records how the service was built: the design, the configuration values, the order of the work, and the results of the tests. It is based on the *COIL Student Guide, Project A Setup Guide (AWS edition, Sydney)*, which contains the full step-by-step command listings for the server-side parts. This document records the decisions, values and results specific to Group 3.
 
 ### 1.2 Scope
-In scope: the cloud VM, WireGuard VPN, Nextcloud, group folders, backups, firewalls, monitoring, the team dashboard, cost control and the restore test. Day-to-day operation is described in `docs/runbook.md`.
+In scope: the cloud VM, WireGuard VPN, Nextcloud, group folders, backups, firewalls, monitoring, the team dashboard, cost control and the restore test. Day-to-day operation is described in [`docs/runbook.md`](/docs/runbook.md).
 
 ### 1.3 Terms
 | Term | Meaning |
