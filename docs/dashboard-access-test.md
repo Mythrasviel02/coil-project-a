@@ -28,9 +28,9 @@
 
 | Person | Country | Date and time | WireGuard connected | Dashboard opened | Nextcloud opened with own account | Proof |
 |---|---|---|---|---|---|---|
-| Mayo Nugas | Philippines | November 21, 2026 | `yes` | `yes` | `yes` | [`checklist/screenshot/ph-member1-open.png`](/checklist/screenshot/ph-member1-open.png) |
-| Bonnel Jhon Catipay | Philippines | November 21, 2026 | `yes` | `yes` | `yes` | [`checklist/screenshot/ph-member2-open.png`](/checklist/screenshot/ph-member2-open.png) |
-| Adam Jelonek | Poland | November 21, 2026 | `yes` | `yes` | `yes` | [`checklist/screenshot/pl-member1-open.png`](/checklist/screenshot/pl-member1-open.png) |
-| Jędrzej Gąsiorowski | Poland | November 21, 2026 | `yes` | `yes` | `yes` | [`checklist/screenshot/pl-member2-open.png`](/checklist/screenshot/pl-member2-open.png) |
-| Ar-Jay R. Sacay, MIT | Philippines | - | `-` | `-` | `-` | `-` |
-| Dr. Paweł Frankowski | Poland | - | `-` | `-` | `-` | `-` |
+| Mayo Nugas | Philippines | `November 21, 2026` | `yes` | `yes` | `yes` | [`checklist/screenshot/ph-member1-open.png`](/checklist/screenshot/ph-member1-open.png) |
+| Bonnel Jhon Catipay | Philippines | `November 21, 2026` | `yes` | `yes` | `yes` | [`checklist/screenshot/ph-member2-open.png`](/checklist/screenshot/ph-member2-open.png) |
+| Adam Jelonek | Poland | `November 21, 2026` | `yes` | `yes` | `yes` | [`checklist/screenshot/pl-member1-open.png`](/checklist/screenshot/pl-member1-open.png) |
+| Jędrzej Gąsiorowski | Poland | `November 21, 2026` | `yes` | `yes` | `yes` | [`checklist/screenshot/pl-member2-open.png`](/checklist/screenshot/pl-member2-open.png) |
+| Ar-Jay R. Sacay, MIT | Philippines | `-` | `-` | `-` | `-` | `-` |
+| Dr. Paweł Frankowski | Poland | `-` | `-` | `-` | `-` | `-` |
