@@ -17,7 +17,7 @@ Repository: https://github.com/Mythrasviel02/coil-project-a
 
 | Requirement | Status | Proof |
 |---|---|---|
-| Safe admin access: SSH with keys only, through the VPN, with ufw and fail2ban | To confirm | [`hardening/`](/hardening/); outputs of `ufw status verbose` and `fail2ban-client status sshd` |
+| Safe admin access: SSH with keys only, through the VPN, with ufw and fail2ban | To confirm | [`hardening/`](/hardening/); [`Screenshot of ufw-fail2ban`](/checklist/screenshot/ufw-fail2ban.png) |
 | Only the planned ports: port scan from outside the VPN | Met | [`docs/nmap/README.md`](/docs/nmap/README.md) (all 65535 TCP ports filtered) |
 | Backups that work: nightly, kept outside the server, one restore test with its time | Met | [Dashboard "Last backup"](https://10.8.0.1/dashboard/)(VPN); [`docs/restore-test.md`](/docs/restore-test.md) |
 | Team dashboard | Met | https://10.8.0.1/dashboard/ (VPN) |
