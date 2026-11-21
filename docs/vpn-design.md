@@ -113,7 +113,3 @@ Kuma is published only on 127.0.0.1:3001 and 10.8.0.20:3001. SSH is key-only, fa
 | Any VPN peer | 10.8.0.20:3001 status page | Yes |
 | Kuma VM | 10.8.0.1 ping and 443 | Yes (monitoring) |
 | Peer | another peer (except 10.8.0.20:3001) | No |
-
-## 8. Tests
-
-See task 10 (Nmap, [`docs/nmap/`](/docs/nmap/) and the VPN checks in the weekly reports.
