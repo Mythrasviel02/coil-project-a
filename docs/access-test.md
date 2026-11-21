@@ -37,8 +37,6 @@
 | fac-dorsu | Mati, Szczecin, Both campuses | yes | yes | no | no | [Pass](/) |
 | fac-mus | Mati, Szczecin, Both campuses | yes | yes | no | no | [Pass](/) |
 
-The cells show the expected result. Change a cell only if the real result is different, and then write what happened.
-
 ## Cross-campus test
 
 | Step | Expected | Result |
