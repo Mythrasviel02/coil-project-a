@@ -26,7 +26,6 @@ Out of scope: the original build of the system (see `docs/setup-guide.md`).
 | Public address | Elastic IP `ELASTIC-IP` (kept in the private team note; must never be released while the service is in use) |
 | VPN | WireGuard, 10.8.0.0/24; server and Nextcloud at 10.8.0.1; Uptime Kuma at 10.8.0.20 |
 | Service addresses (VPN required) | Nextcloud https://10.8.0.1/ · Dashboard https://10.8.0.1/dashboard/ · Status page http://10.8.0.20:3001/status/coil |
-| Application files | `/opt/coil` (https://github.com/Mythrasviel02/coil-project-a) |
 | Nextcloud data | `/srv/nextcloud` on a separate 20 GB data disk |
 | Backup store | S3 bucket `coil-group3-backup`, folder `nextcloud` (restic, encrypted) |
 | Operating window | 07:00 to 02:00 Manila time (00:00 to 19:00 Szczecin) |
