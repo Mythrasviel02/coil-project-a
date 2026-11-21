@@ -226,7 +226,7 @@ The larger of the two medians is 402 ms (Szczecin). The runs of each country agr
 3. **Settings > Notifications:** send alerts to the team chat; test by stopping the `proxy` container and watching for DOWN and UP messages.
 4. **Maintenance > Schedule Maintenance:** "Nightly EC2 stop", 01:55 to 07:05 Manila time.
 5. **Status Pages:** slug `coil`, giving `http://10.8.0.20:3001/status/coil` (VPN only).
-6. VPN delay tests (task 12): repeat the ping measurements through the VPN at different times of day and record them in `delay-tests/vpn-delay.csv`.
+6. VPN delay tests (task 12): repeat the ping measurements through the VPN at different times of day and record them in [`delay-tests/vpn-delay.csv`](/delay-tests/vpn-delay.csv).
 
 | From | First test (ms) | Through the VPN to 10.8.0.1 (ms) | Difference (ms) | VPN runs | Days |
 |---|---|---|---|---|---|
