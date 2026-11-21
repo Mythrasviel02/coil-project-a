@@ -254,14 +254,14 @@ The VPN adds no noticeable delay: the differences between the first test and the
 
 | Item | Latest restore |
 |---|---|
-| Date | 21 Nov 2026 [`2026-11-21_0530.md`](/docs/restore-runs/2026-11-21_0530.md) |
+| Date | 21 Nov 2026 |
 | Snapshot | `d1713da0` (backup time 2026-11-21 01:00:03, Manila time) |
 | START / TOOLS-READY / END | 2026-11-21 05:21:55 / 2026-11-21 05:22:51 / 2026-11-21 05:30:16 (Manila time) |
 | Total restore time | **8 min 21 s** |
 | Checks | status.php `installed:true` and `maintenance:false`, 7 accounts, 3 group folders, 5 services running: all passed |
 | Result | **OK** |
 
-The run record is [`docs/restore-runs/`](/docs/restore-runs/), and the dashboard shows the same time (7 min 45 s). An earlier scripted run on 14 Nov 2026 took 8 minutes.
+The run record is [`2026-11-21_0530.md`](/docs/restore-runs/2026-11-21_0530.md), and the dashboard shows the same time (8 min 21 s).
 
 ### Part O: The team dashboard
 **Objective.** One page that shows the state of the service.
