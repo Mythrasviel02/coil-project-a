@@ -6,7 +6,7 @@
 | **Team** | Group 3: DOrSU (Philippines) and Maritime University of Szczecin (Poland) |
 | **Document** | Setup guide, version 1.0, November 2026 |
 | **Audience** | Course instructors and team members who need to rebuild or review the system |
-| **Related** | [`docs/runbook.md`](/docs/runbook.md) (operation and troubleshooting), `docs/restore-guide.md` (automated restore) |
+| **Related** | [`docs/runbook.md`](/docs/runbook.md) (operation)|
 
 > **Data and security.** The service holds test data only (made-up users and sample files; RA 10173 and GDPR considered). Passwords, private keys, AWS access keys, WireGuard client files, the `.env` file and the restic password are not stored in the repository. The instance ID, Elastic IP and account ID are kept in the private team note.
 
@@ -133,7 +133,7 @@ Each part states its objective, the procedure and how it was verified. Server-si
 | Mati, Philippines | 302 ms | 2 | 2 | morning, evening | 0% | 300 to 304 ms (1%) |
 | Szczecin, Poland | 402 ms | 2 | 2 | morning, afternoon | 0% | 398 to 406 ms (2%) |
 
-The larger of the two medians is 402 ms (Szczecin). The runs of each country agree closely, so the medians are stable. The full tables are in `docs/region-summary.md`, and the Region statement is in `docs/region-report.md`.
+The larger of the two medians is 402 ms (Szczecin). The runs of each country agree closely, so the medians are stable. The full tables are in [`docs/region-summary.md`](/docs/region-summary.md), and the Region statement is in [`docs/region-report.md`](/docs/region-report.md).
 
 **Conclusion.** A file service does not need a fast response: opening a folder or uploading a file is not time-critical, so these delays are acceptable. The Region is fixed because the AWS Free plan account cannot change Region.
 
@@ -206,7 +206,7 @@ The larger of the two medians is 402 ms (Szczecin). The runs of each country agr
 2. ufw on the instance: default deny incoming; allow `51820/udp`; allow SSH (22) and HTTPS (443) only on `wg0`.
 3. fail2ban: ban for one hour after five failed SSH logins in ten minutes (tested with a partner).
 4. SSH hardening: `AllowGroups sudo`, `LoginGraceTime 30`, idle timeouts, key-only login. Copies of the settings are kept in `hardening/`.
-5. Nmap scan from outside the VPN (task 10), Szczecin, 12 November 2026: Nmap 7.80 on a Windows PC over a home connection with the VPN off, TCP ports 1 to 65535 (Zenmap profile "Intense scan, all TCP ports", or `nmap -Pn -p 1-65535`). An outside UDP scan and an inside-the-VPN scan were saved for comparison. Output and README are in `docs/nmap/`.
+5. Nmap scan from outside the VPN (task 10), Szczecin, 12 November 2026: Nmap 7.80 on a Windows PC over a home connection with the VPN off, TCP ports 1 to 65535 (Zenmap profile "Intense scan, all TCP ports", or `nmap -Pn -p 1-65535`). An outside UDP scan and an inside-the-VPN scan were saved for comparison. Output and README are in [`docs/nmap/`](/docs/nmap/).
 6. The dashboard reads `/var/lib/coil/portscan.json`, so after each scan copy it: `sudo cp /opt/coil/docs/nmap/portscan.json /var/lib/coil/portscan.json`. The card turns amber after 14 days.
 
 **Verification.** Result of the outside scan: **all 65535 TCP ports filtered (no response), no open port**, so no TCP service, including SSH and HTTPS, can be reached. The scan ran about 110 minutes (16:20 to 18:10 Polish time) while the instance was running throughout.
@@ -242,7 +242,7 @@ VPN median by time of day (local time of the person testing):
 | Mati, Philippines | 308 | 315 | 302 | 4% |
 | Szczecin, Poland | 377.5 | 388.5 | 431 | 14% |
 
-The VPN adds no noticeable delay: the differences between the first test and the VPN test (+6 ms and -13.5 ms) are smaller than the variation between times of day. Szczecin is slowest in the evening (431 ms). The first test goes to the AWS test address and the VPN test to the instance (10.8.0.1), so the two are not measured against the same target. Details are in `docs/vpn-delay-summary.md`.
+The VPN adds no noticeable delay: the differences between the first test and the VPN test (+6 ms and -13.5 ms) are smaller than the variation between times of day. Szczecin is slowest in the evening (431 ms). The first test goes to the AWS test address and the VPN test to the instance (10.8.0.1), so the two are not measured against the same target. Details are in [`docs/vpn-delay-summary.md`](/docs/vpn-delay-summary.md).
 
 **Verification.** All four monitors are green; one alert was received in the team chat; the status page opens.
 
@@ -263,14 +263,14 @@ The VPN adds no noticeable delay: the differences between the first test and the
 | Checks | status.php `installed:true` and `maintenance:false`, 7 accounts, 3 group folders, 5 services running: all passed |
 | Result | **OK** |
 
-The run record is `docs/restore-runs/2026-11-20_2114.md`, and the dashboard shows the same time (7 min 45 s). An earlier scripted run on 14 Nov 2026 took 8 minutes.
+The run record is [`docs/restore-runs/`](/docs/restore-runs/), and the dashboard shows the same time (7 min 45 s). An earlier scripted run on 14 Nov 2026 took 8 minutes.
 
 ### Part O: The team dashboard
 **Objective.** One page that shows the state of the service.
 **Procedure.**
-1. `scripts/make-dashboard.py`, with its settings in `dashboard/settings.json`, writes one static page to `/srv/nextcloud/dashboard/index.html`. Nginx serves it at `https://10.8.0.1/dashboard/`, only over the VPN.
+1. [`scripts/make-dashboard.py`](/scripts/make-dashboard.py), with its settings in [`dashboard/settings.json`](/dashboard/settings.json), writes one static page to `/srv/nextcloud/dashboard/index.html`. Nginx serves it at `https://10.8.0.1/dashboard/`, only over the VPN.
 2. A cron job rebuilds the page every 5 minutes. The script was first tested in sample mode (`--sample`) and then live.
-3. Faculty tested access (`docs/dashboard-access-test.md`).
+3. Faculty tested access ([`docs/dashboard-access-test.md`](/docs/dashboard-access-test.md).
 
 The page reads files on the cloud VM, not the repository:
 
@@ -279,8 +279,8 @@ The page reads files on the cloud VM, not the repository:
 | Delay chart | `/opt/coil/delay-tests/region-delay.csv` | `region,country,median_ms`; edit on GitHub, then `git pull` on the VM |
 | VPN delay comparison (second bar chart) | `/opt/coil/delay-tests/vpn-delay.csv` | `date,time,country,connection,median_ms,samples`; the chart compares the median through the VPN with the first test for each country, with the difference in ms and % |
 | Last backup | `/var/lib/coil/backup-status.json` | the nightly backup |
-| Restore test | `/var/lib/coil/restore-test.json` | `sync-restore-result.sh` (from GitHub); shows `- FAILED` after the time when the last restore test failed |
-| Port scan | `/var/lib/coil/portscan.json` | copied from `docs/nmap/portscan.json` |
+| Restore test | `/var/lib/coil/restore-test.json` | `sync-restore-result.sh` (from GitHub)|
+| Port scan | `/var/lib/coil/portscan.json` | copied from [`docs/nmap/portscan.json`](/docs/nmap/portscan.json) |
 | Accounts, group folders | live query of Nextcloud | - |
 | Uptime and monitors | Uptime Kuma on the Polish VM | live through the VPN |
 
