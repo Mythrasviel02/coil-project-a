@@ -28,16 +28,16 @@
 
 ## Results
 
-| Account | Folder | Sees folder | Opens a file | Uploads | Deletes | Proof |
-|---|---|---|---|---|---|---|
-| ph-member1 | Mati | yes | yes | yes | yes | [Pass](/) |
-| ph-member1 | Szczecin | no | - | - | - | [Pass](/) |
-| ph-member1 | Both campuses | yes | yes | yes | yes | [Pass](/) |
+| Account | Folder | Sees folder | Opens a file | Uploads | Deletes |
+|---|---|---|---|---|---|
+| ph-member1 | Mati | yes | yes | yes | yes |
+| ph-member1 | Szczecin | no | - | - | - |
+| ph-member1 | Both campuses | yes | yes | yes | yes |
 | pl-member1 | Mati | no | - | - | - | [Pass](/) |
-| pl-member1 | Szczecin | yes | yes | yes | yes | [Pass](/) |
-| pl-member1 | Both campuses | yes | yes | yes | yes | [Pass](/) |
-| fac-dorsu | Mati, Szczecin, Both campuses | yes | yes | no | no | [Pass](/) |
-| fac-mus | Mati, Szczecin, Both campuses | yes | yes | no | no | [Pass](/) |
+| pl-member1 | Szczecin | yes | yes | yes | yes |
+| pl-member1 | Both campuses | yes | yes | yes | yes |
+| fac-dorsu | Mati, Szczecin, Both campuses | yes | yes | no | no |
+| fac-mus | Mati, Szczecin, Both campuses | yes | yes | no | no |
 
 ## Cross-campus test
 
