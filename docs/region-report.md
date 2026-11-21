@@ -6,7 +6,7 @@
 
 ## Method
 
-Round-trip time was measured with ICMP ping to the AWS test address of ap-southeast-2 (not to our own instance, whose security group allows only UDP 51820). Each run was 100 pings. Mati used `ping -n 100` on Windows (morning and evening) and Szczecin used `ping -c 100` on Linux (morning and afternoon), on two different days. All runs are in [`delay-tests/region-measurements.csv`](/delay-tests/region-measurements.csv); the summary is [`docs/region-summary.md`](/docs/region-summary.md) and the final medians are in [`delay-tests/region-delay.csv`](/delay-tests/region-delay.csv).
+Round-trip time was measured with ICMP ping to the AWS test address of ap-southeast-2 (not to our own instance, whose security group allows only UDP 51820). Each run was 100 pings. Mati used `ping -n 100` on Windows (morning and evening) and Szczecin used `ping -c 100` on Linux (morning and afternoon), on two different days. All runs are in [`delay-tests/region-measurement.csv`](/delay-tests/region-measurement.csv); the summary is [`docs/region-summary.md`](/docs/region-summary.md) and the final medians are in [`delay-tests/region-delay.csv`](/delay-tests/region-delay.csv).
 
 ## Results
 
