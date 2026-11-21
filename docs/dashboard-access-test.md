@@ -18,11 +18,11 @@
 
 | Item the dashboard must show | Proof |
 |---|---|
-| Nextcloud and server status checks, up or down | [Dashboard Link](https://10.8.0.1/dashboard/) |
-| Accounts and group folders for Mati, Szczecin and both campuses | [Dashboard Link](https://10.8.0.1/dashboard/) |
-| Delay from each country to the cloud region, and through the VPN | [Dashboard Link](https://10.8.0.1/dashboard/) and [/docs/region-report.md](/docs/region-report.md) |
-| Time of the last backup and the last restore test | [Dashboard Link](https://10.8.0.1/dashboard/) and [/docs/restore-test.md](/docs/restore-test.md)  |
-| Port scan result ("Only UDP 51820") | [Dashboard Link](https://10.8.0.1/dashboard/) and [/docs/nmap/README.md](/docs/nmap/README.md) |
+| Nextcloud and server status checks, up or down | [`Dashboard Link`](https://10.8.0.1/dashboard/) |
+| Accounts and group folders for Mati, Szczecin and both campuses | [`Dashboard Link`](https://10.8.0.1/dashboard/) |
+| Delay from each country to the cloud region, and through the VPN | [`Dashboard Link`](https://10.8.0.1/dashboard/) and [`/docs/region-report.md`](/docs/region-report.md) |
+| Time of the last backup and the last restore test | [`Dashboard Link`](https://10.8.0.1/dashboard/) and [`/docs/restore-test.md`](/docs/restore-test.md)  |
+| Port scan result ("Only UDP 51820") | [`Dashboard Link`](https://10.8.0.1/dashboard/) and [`/docs/nmap/README.md`](/docs/nmap/README.md) |
 
 ## Results
 
