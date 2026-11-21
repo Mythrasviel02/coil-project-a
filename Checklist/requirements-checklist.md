@@ -9,7 +9,7 @@ Repository: https://github.com/Mythrasviel02/coil-project-a
 | 1 | All four members use Nextcloud over HTTPS through the VPN from their own laptops in both countries | To confirm | [Dashboard line "WireGuard peers" (VPN)](https://10.8.0.1/dashboard/) ; [`docs/access-test.md`](/docs/access-test.md)|
 | 2 | Group folders for Mati, Szczecin and both campuses, with the right access for each member | Met |  [`docs/access-test.md`](/docs/access-test.md) |
 | 3 | Both faculty members can log in with their own accounts and open the shared files | To confirm | [`docs/dashboard-access-test.md`](/docs/dashboard-access-test.md)|
-| 4 | Uptime Kuma status page with checks for Nextcloud and the server, and one alert that was tested | Met | [Uptime Kuma (VPN)](http://10.8.0.20:3001/status/coil); screenshot of the DOWN and UP messages |
+| 4 | Uptime Kuma status page with checks for Nextcloud and the server, and one alert that was tested | Met | http://10.8.0.20:3001/status/coil; screenshot of the DOWN and UP messages |
 | 5 | Nextcloud restored on a fresh VM from the backup, with the time it took | Met | [`docs/restore-runs/2026-11-21_0530.md`](/docs/restore-runs/2026-11-21_0530.md); [`docs/restore-test.md`](/docs/restore-test.md) |
 | 6 | Short report on the region choice and the delay test results | Met | [`docs/region-report.md`](/docs/region-report.md), [`docs/region-summary.md`](/docs/region-summary.md), [`docs/vpn-delay-summary.md`](docs/vpn-delay-summary.md) |
 
