@@ -12,7 +12,7 @@
 
 This runbook describes how to operate, check, back up, restore, maintain and troubleshoot the service. Each procedure states when to use it, the steps, and the expected result. Procedures that need a terminal show the commands in code blocks; all other procedures are performed in a web console or application.
 
-Out of scope: the original build of the system (see [setup-guide.md](setup-guide.md)).
+Out of scope: the original build of the system (see [`setup-guide.md`](setup-guide.md)).
 
 ## 2. System reference
 
@@ -270,7 +270,7 @@ Uptime Kuma runs on the Polish VM (10.8.0.20, port 3001) and starts automaticall
 
 1. From a computer outside the VPN (WireGuard disconnected), scan the Elastic IP. In Zenmap choose the profile **Intense scan, all TCP ports**; the equivalent command is `nmap -Pn -p 1-65535 ELASTIC-IP`.
 2. Expected result: all ports are `filtered` (no response).
-3. Save the output in [/docs/nmap](/docs/nmap/) (GitHub: **Add file > Upload files**). The scan of 12 November 2026 (Nmap 7.80, Windows, home connection in Szczecin) found all 65535 TCP ports filtered.
+3. Save the output in [`docs/nmap`](/docs/nmap/) (GitHub: **Add file > Upload files**). The scan of 12 November 2026 (Nmap 7.80, Windows, home connection in Szczecin) found all 65535 TCP ports filtered.
 
 **Update the dashboard card.** The dashboard reads `/var/lib/coil/portscan.json` on the cloud VM, not the repository. After each new scan, on the cloud VM as `sysadmin`:
 ```
@@ -292,14 +292,14 @@ Open https://10.8.0.1/dashboard/ with the VPN connected. The page is rebuilt eve
 | Accounts, group folders | live query of Nextcloud | requires `/usr/local/bin/occ` to be an executable file whose first line is `#!/usr/bin/env bash` |
 | Uptime, monitors | Uptime Kuma | section 7.1 |
 
-**Reference values for the delay charts** (from [docs/region-summary.md](/docs/region-summary.md) and `docs/vpn-delay-summary.md`). A result far outside these ranges points to a problem with the network path, the VPN or the instance.
+**Reference values for the delay charts** (from [`docs/region-summary.md`](/docs/region-summary.md) and `docs/vpn-delay-summary.md`). A result far outside these ranges points to a problem with the network path, the VPN or the instance.
 
 | From | First test, no VPN (ms) | Through the VPN to 10.8.0.1 (ms) | Range through the VPN by time of day (ms) |
 |---|---|---|---|
 | Mati, Philippines | 302 (runs 300 to 304, loss 0%) | 308 | 302 to 315 |
 | Szczecin, Poland | 402 (runs 398 to 406, loss 0%) | 388.5 | 377.5 to 431 (slowest in the evening) |
 
-**Repeat the VPN delay test** (for example after a change to the instance or the VPN): connect the VPN, run 100 pings to 10.8.0.1 (`ping -n 100 10.8.0.1` on Windows, `ping -c 100 10.8.0.1` on Linux), take the median, and add one row to [/delay-tests/vpn-delay.csv](/delay-tests/vpn-delay.csv) in the format `date,time,country,connection,median_ms,samples`. The dashboard recalculates the medians within 5 minutes after `git pull` on the cloud VM.
+**Repeat the VPN delay test** (for example after a change to the instance or the VPN): connect the VPN, run 100 pings to 10.8.0.1 (`ping -n 100 10.8.0.1` on Windows, `ping -c 100 10.8.0.1` on Linux), take the median, and add one row to [`delay-tests/vpn-delay.csv`](/delay-tests/vpn-delay.csv) in the format `date,time,country,connection,median_ms,samples`. The dashboard recalculates the medians within 5 minutes after `git pull` on the cloud VM.
 
 To rebuild immediately: Systems Manager > Run Command with `python3 /opt/coil/scripts/make-dashboard.py`, or in a Server terminal `sudo python3 /opt/coil/scripts/make-dashboard.py`.
 
@@ -364,12 +364,11 @@ The AWS Free plan ends about 27 April 2027, and AWS keeps data for 90 days after
 | File | Content |
 |---|---|
 | [`docs/setup-guide.md`](/docs/setup-guide.md) | How the system was built, with values and test results |
-| `docs/region-report.md` | Region choice and delay medians from both countries |
-| `docs/region-summary.md` | Delay to Sydney: runs, times of day and spread per country |
-| `docs/vpn-delay-summary.md` | Delay through the VPN compared with the first test, by time of day |
-| `docs/vpn-design.md` | VPN design, addresses and firewall rules |
-| `docs/restore-test.md` | The timed restore test |
-| `docs/restore-guide.md` | The automated restore, publish and browser-demonstration procedure, with all scripts |
-| `docs/restore-runs/` | One record per scripted restore (times, checks, snapshot) |
-| `docs/nmap/` | Port scan from outside the VPN |
-| `hardening/` | Copies of the SSH, fail2ban and ufw settings |
+| [`docs/region-report.md`](/docs/region-report.md) | Region choice and delay medians from both countries |
+| [`docs/region-summary.md`](/docs/region-summary.md) | Delay to Sydney: runs, times of day and spread per country |
+| [`docs/vpn-delay-summary.md`](/docs/vpn-delay-summary.md) | Delay through the VPN compared with the first test, by time of day |
+| [`docs/vpn-design.md`](/docs/vpn-design.md) | VPN design, addresses and firewall rules |
+| [`docs/restore-test.md`](/docs/restore-test.md) | The timed restore test |
+| [`docs/restore-runs/`](/docs/restore-runs/) | One record per restore (times, checks, snapshot) |
+| [`docs/nmap/`](/docs/nmap/) | Port scan from outside the VPN |
+| [`hardening/`](/hardening/) | Copies of the SSH, fail2ban and ufw settings |
