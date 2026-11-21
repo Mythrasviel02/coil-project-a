@@ -6,7 +6,7 @@ Repository: https://github.com/Mythrasviel02/coil-project-a
 
 | # | Requirement | Status | Proof |
 |---|---|---|---|
-| 1 | All four members use Nextcloud over HTTPS through the VPN from their own laptops in both countries | To confirm | Dashboard line "WireGuard peers" (VPN): https://10.8.0.1/dashboard/ ; [`docs/access-test.md`](/docs/access-test.md)|
+| 1 | All four members use Nextcloud over HTTPS through the VPN from their own laptops in both countries | To confirm | [Dashboard line "WireGuard peers" (VPN)](https://10.8.0.1/dashboard/) ; [`docs/access-test.md`](/docs/access-test.md)|
 | 2 | Group folders for Mati, Szczecin and both campuses, with the right access for each member | Met |  [`docs/access-test.md`](/docs/access-test.md) |
 | 3 | Both faculty members can log in with their own accounts and open the shared files | To confirm | [`docs/dashboard-access-test.md`](/docs/dashboard-access-test.md); faculty reply |
 | 4 | Uptime Kuma status page with checks for Nextcloud and the server, and one alert that was tested | Met | http://10.8.0.20:3001/status/coil (VPN); screenshot of the DOWN and UP messages |
