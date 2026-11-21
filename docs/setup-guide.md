@@ -8,8 +8,6 @@
 | **Audience** | Course instructors and team members who need to rebuild or review the system |
 | **Related** | [`docs/runbook.md`](/docs/runbook.md) (operation)|
 
-> **Data and security.** The service holds test data only (made-up users and sample files; RA 10173 and GDPR considered). Passwords, private keys, AWS access keys, WireGuard client files, the `.env` file and the restic password are not stored in the repository. The instance ID, Elastic IP and account ID are kept in the private team note.
-
 ## 1. Introduction
 
 ### 1.1 Purpose
