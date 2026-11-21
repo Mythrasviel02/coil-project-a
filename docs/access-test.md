@@ -41,7 +41,7 @@
 
 ## Cross-campus test
 
-| Step | Expected | Result |
+| Step | Expected | Proof |
 |---|---|---|
 | A Polish member uploads a sample file to "Both campuses" | The upload succeeds | [Pass](/) |
 | A Mati member opens the same file through the VPN | The file opens | [Pass](/) |
