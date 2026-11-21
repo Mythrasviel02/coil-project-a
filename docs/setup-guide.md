@@ -6,7 +6,7 @@
 | **Team** | Group 3: DOrSU (Philippines) and Maritime University of Szczecin (Poland) |
 | **Document** | Setup guide, version 1.0, November 2026 |
 | **Audience** | Course instructors and team members who need to rebuild or review the system |
-| **Related** | `docs/runbook.md` (operation and troubleshooting), `docs/restore-guide.md` (automated restore) |
+| **Related** | [`docs/runbook.md`](/docs/runbook.md) (operation and troubleshooting), `docs/restore-guide.md` (automated restore) |
 
 > **Data and security.** The service holds test data only (made-up users and sample files; RA 10173 and GDPR considered). Passwords, private keys, AWS access keys, WireGuard client files, the `.env` file and the restic password are not stored in the repository. The instance ID, Elastic IP and account ID are kept in the private team note.
 
