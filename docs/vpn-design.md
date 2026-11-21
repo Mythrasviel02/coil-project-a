@@ -1,7 +1,5 @@
 # VPN design (task 3), Project A, Team 3
 
-Authors: Polish and Philipines team. Version: 2026-11-04.
-
 ## 1. Overview
 
 WireGuard hub and spoke. The hub is the EC2 instance coil-vm in ap-southeast-2 (Sydney),
