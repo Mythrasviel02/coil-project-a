@@ -2,9 +2,6 @@
 
 **Project A, Group 3.** This guide restores `coil-vm` onto a **fresh test instance** (`coil-restore`) from the encrypted restic backup in S3, with scripts. It gives the same result as Part N (N1 to N6) of the course guide, plus three extras: the timed result is **pushed to GitHub** so that `coil-vm` only has to pull it, the restored Nextcloud can be **opened in a browser** for your presentation, and one script deletes everything afterwards.
 
-> **Status of the scripts:** they were checked for syntax and tested with stand-ins for Docker, AWS and GitHub (a normal push, a rejected push, a protected branch, a denied login, the IP checks, the on/off switch). They have **not been run on our AWS account yet**. Watch the first run and keep the log (`/root/restore-run.log`).
-> **Safety:** never run these scripts on the production instance. `restore-run.sh` and `restore-browser.sh` refuse to run there. Do not put passwords, keys, tokens or the restic password in Git, in the chat or in this file.
-
 ## 1. What you get
 
 | Item | Value |
