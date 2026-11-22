@@ -12,7 +12,6 @@
 | Published | `dashboard/restore-test.json` and `docs/restore-runs/<date>.md` pushed to GitHub |
 | Browser demo | the restored Nextcloud at `https://<public IP of the restore instance>`, open to **your IP address only** |
 | Typed by hand | the word `RESTORE`, the restic password (once) and a GitHub token (once, or skip) |
-| Not automatic | downloading a sample file as a real user (needs that user's password; the browser demo does it for you) |
 
 ## 2. The scripts
 
