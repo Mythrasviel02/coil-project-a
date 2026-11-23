@@ -29,7 +29,7 @@
 | Person | Country | Date and time | WireGuard connected | Dashboard opened | Nextcloud opened with own account | Proof |
 |---|---|---|---|---|---|---|
 | Mayo Nugas | Philippines | `November 21, 2026` | `yes` | `yes` | `yes` | [`checklist/screenshot/https-nextcloud/ph-member1-open.png`](/checklist/screenshot/https-nextcloud/ph-member1-open.png) |
-| Bonnel Jhon Catipay | Philippines | `November 21, 2026` | `yes` | `yes` | `yes` | [`checklist/screenshot/https-nextcloud/ph-member2-open.png`](/checklist/screenshot/https-nextcloud/ph-member2-open.png) |
+| Bonnel Jhon Catipay | Philippines | `November 21, 2026` | `yes` | `yes` | `yes` | [`checklist/screenshot/https-nextcloud/ph-member2-open.jpg`](/checklist/screenshot/https-nextcloud/ph-member2-open.jpg) |
 | Adam Jelonek | Poland | `November 21, 2026` | `yes` | `yes` | `yes` | [`checklist/screenshot/https-nextcloud/pl-member1-open.png`](/checklist/screenshot/https-nextcloud/pl-member1-open.png) |
 | Jędrzej Gąsiorowski | Poland | `November 21, 2026` | `yes` | `yes` | `yes` | [`checklist/screenshot/https-nextcloud/pl-member2-open.png`](/checklist/screenshot//https-nextcloud/pl-member2-open.png) |
 | Ar-Jay R. Sacay, MIT | Philippines | `-` | `-` | `-` | `-` | `-` |
