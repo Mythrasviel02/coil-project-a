@@ -1,5 +1,5 @@
    # Restore test
-   Data from [`2026-11-21_0530.md`](/restore-runs/2026-11-21_0530.md)
+   Data from [`2026-11-21_0530.md`](/docs/restore-runs/2026-11-21_0530.md)
 | Item | Value |
 |---|---|
 | Result | OK |
