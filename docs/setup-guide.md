@@ -44,7 +44,7 @@ One private file service on one small AWS instance. The only entry from the inte
                                           '-- Nightly restic backup (01:00) ----> S3 bucket (encrypted)
 ```
 
-### 2.3 Address plan
+### 2.3 Address Plan
 | Address | Assigned to |
 |---|---|
 | 10.8.0.0/24 | The VPN network (split tunnel: only this range uses the VPN) |
@@ -57,7 +57,7 @@ One private file service on one small AWS instance. The only entry from the inte
 | 172.31.0.0/16 | AWS default VPC (the instance's private address) |
 | 172.30.0.0/24 | Docker network inside the instance |
 
-### 2.4 Configuration values
+### 2.4 Configuration Values
 | Item | Value |
 |---|---|
 | Region / zone | ap-southeast-2 (Sydney) / ap-southeast-2b |
@@ -68,7 +68,7 @@ One private file service on one small AWS instance. The only entry from the inte
 | Administrator | `sysadmin` (key-only SSH) |
 | Operating window | 07:00 to 02:00 Asia/Manila (00:00 to 19:00 Szczecin), set by EventBridge Scheduler |
 
-### 2.5 Design decisions
+### 2.5 Design Decisions
 - **Fixed Region ap-southeast-2 (Sydney).** The AWS Free plan account cannot change Region (see `docs/region-report.md`). Delay from both countries to Sydney was measured before building.
 - **AWS Free plan.** The EC2 instance, EBS, Elastic IP, S3, IAM roles and Budgets are paid from the sign-up credit.
 - **Only UDP 51820 is open.** A WireGuard port does not answer unauthenticated traffic, so port scans find nothing. Docker bypasses the host firewall (ufw), so Nextcloud is protected by the security group and by binding Nginx to the VPN address (`BIND_IP=10.8.0.1`). `BIND_IP` is never set to `0.0.0.0` on the instance.
