@@ -14,7 +14,7 @@ This runbook describes how to operate, check, back up, restore, maintain and tro
 
 Out of scope: the original build of the system (see [`setup-guide.md`](setup-guide.md)).
 
-## 2. System reference
+## 2. System Reference
 
 | Item | Value |
 |---|---|
