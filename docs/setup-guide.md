@@ -1,4 +1,4 @@
-# Setup guide: Campus-to-Campus File Service (COIL Project A)
+# Setup Guide: Campus-to-Campus File Service (COIL Project A)
 
 | | |
 |---|---|
@@ -27,7 +27,7 @@ In scope: the cloud VM, WireGuard VPN, Nextcloud, group folders, backups, firewa
 | S3 | AWS object storage, used for the backup |
 | Session Manager | A browser terminal to the instance, available in the AWS Console |
 
-## 2. System overview
+## 2. System Overview
 
 ### 2.1 Goal
 One private file service on one small AWS instance. The only entry from the internet is the WireGuard VPN port, UDP 51820. Nextcloud, SSH and the dashboard are reachable only by people connected to the VPN.
