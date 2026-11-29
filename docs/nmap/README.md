@@ -1,6 +1,6 @@
 # Task 10: Nmap scans (Szczecin, 12 Nov 2026)
 
-Target: Elastic IP 54.66.81.25 (instance `coil-vm`, ap-southeast-2). Scanner: Nmap 7.80 on a Windows PC, home connection in Szczecin.
+Scanner: Nmap 7.80 on a Windows PC, home connection in Szczecin.
 The outside TCP scan ran 16:20-18:10 Polish time (6583 s); the instance was up the whole time (ping through the VPN before and after).
 
 | Scan | From | VPN | Result | File |
