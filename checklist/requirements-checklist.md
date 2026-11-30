@@ -29,4 +29,4 @@ Repository: https://github.com/Mythrasviel02/coil-project-a
 
 | Item | Status | Proof |
 |---|---|---|
-| Two-factor login (one-time code app) for every Nextcloud account | To confirm | Setup guide Part Q; `occ twofactorauth:state` output for all seven accounts |
+| Two-factor login (one-time code app) for every Nextcloud account | To confirm |  [`/checklist/ss-occ.png`](/checklist/ss-occ.png) |
