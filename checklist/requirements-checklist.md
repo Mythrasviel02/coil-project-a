@@ -29,4 +29,4 @@ Repository: https://github.com/Mythrasviel02/coil-project-a
 
 | Item | Status | Proof |
 |---|---|---|
-| Two-factor login (one-time code app) for every Nextcloud account | To confirm |  [`/checklist/screenshot/ss-occ.png`](/checklist/screenshot/ss-occ.png) |
+| Two-factor login (one-time code app) for every Nextcloud account | To confirm/Faculty TOTP still not yet set up by them|  [`/checklist/screenshot/ss-occ.png`](/checklist/screenshot/ss-occ.png) |
